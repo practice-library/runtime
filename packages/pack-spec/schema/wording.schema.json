@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:easyly:schema:pack-spec.wording:0.1.0",
+  "title": "A pack's wording: catalogue keys in three scripts, each text with its read mark",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["entries"],
+  "properties": {
+    "entries": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-zA-Z0-9_]+$" },
+      "additionalProperties": { "$ref": "#/$defs/row" }
+    }
+  },
+  "$defs": {
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["roman", "devanagari", "gurmukhi"],
+      "properties": {
+        "roman": { "$ref": "#/$defs/cell" },
+        "devanagari": { "$ref": "#/$defs/cell" },
+        "gurmukhi": { "$ref": "#/$defs/cell" }
+      }
+    },
+    "cell": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["text", "checkedBy", "checkedAt"],
+      "properties": {
+        "text": { "type": "string" },
+        "checkedBy": { "type": "string" },
+        "checkedAt": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,167 @@
+{
+  "package": "@easyly/telemetry",
+  "version": "0.1.0",
+  "sourceRepository": "ThePandoraBox/easyly-shell",
+  "sourceCommit": "f19edcce4c4e155078a0683ff21b55180c97da9c",
+  "plan": "~/orca/w/decisions/cto-library-extraction-plan-2026-11-21-v4.md",
+  "planSha256": "f5534e8657b31c43d1db1ed195cc51c00858beddd5900ed2c984d37913973a2a",
+  "files": [
+    {
+      "path": "packages/telemetry/dist/dataset.d.ts",
+      "sha256": "b2967ff47046ac7215970b1e13ff2a063cfb63a8c638b593a5bf10b8dac94998"
+    },
+    {
+      "path": "packages/telemetry/dist/dataset.js",
+      "sha256": "5b4f2945b33adae1893daabde147b6e36950db36b36d3c5d534ba9a815fd3947"
+    },
+    {
+      "path": "packages/telemetry/dist/events.d.ts",
+      "sha256": "3b0294a3ee8bdc89fb59ae317d33d1cb0de5874f53574ded47adad4d22bac4fe"
+    },
+    {
+      "path": "packages/telemetry/dist/events.js",
+      "sha256": "aae7ded4e31c4c0052f97fba8f4ede47fe125067d04823e25396eb13a4c43bcf"
+    },
+    {
+      "path": "packages/telemetry/dist/index.d.ts",
+      "sha256": "248d8e2fe2ac3bbdf1f94817e0f25674efebd45626d74c12256705581cc62b72"
+    },
+    {
+      "path": "packages/telemetry/dist/index.js",
+      "sha256": "b452bd51f92460fe74e83a11263585b9f7bd3e862fc7745d3b71110c84abb9d8"
+    },
+    {
+      "path": "packages/telemetry/dist/schemas.d.ts",
+      "sha256": "f7e153eb136d1bc5299eeee38a11e5f781996a7fb2b75af7bf8e9937fbae8db9"
+    },
+    {
+      "path": "packages/telemetry/dist/schemas.js",
+      "sha256": "3b25f87eb432f39941584cdb148c646d3c41e195e16f390b408fd9ef50396b02"
+    },
+    {
+      "path": "packages/telemetry/dist/sink.d.ts",
+      "sha256": "6ecde7035bf2f29d239ab1c6ed2fc04f12a28a61c7973116726dcef6ddad776d"
+    },
+    {
+      "path": "packages/telemetry/dist/sink.js",
+      "sha256": "431717efb200bf40e04b942a2b76cc02dac35703cb8f16e8e78aa3c121bb5189"
+    },
+    {
+      "path": "packages/telemetry/dist/sql.d.ts",
+      "sha256": "3614be9b2fd07a71da9d206e44f51e5abd2c1b092eddf31fe3e576e8ba52e1f3"
+    },
+    {
+      "path": "packages/telemetry/dist/sql.js",
+      "sha256": "43355af08539c317db57333d505af1b609e52c7caf5d370c7758895ff53ff16d"
+    },
+    {
+      "path": "packages/telemetry/package.json",
+      "sha256": "a505011361a4557fe1c5980faa2318c43670d2a772e4a2ad73020a9cb7cb5d4c",
+      "shellBlob": "815fb1fcb28d74b0bd4ddb555373a16546f55dd3"
+    },
+    {
+      "path": "packages/telemetry/src/dataset.ts",
+      "sha256": "d14ffc904a721fe421606901d3a945a7de88d0bd712c359d4fa7f05100957b49",
+      "shellBlob": "9cf91cc6717db21203d7f19acee9fdc3768d3ec5"
+    },
+    {
+      "path": "packages/telemetry/src/events.ts",
+      "sha256": "2ac224ac9110a03f63584a400d37b016ca2fa85d66ee493ce1a5699129ca02b4",
+      "shellBlob": "7272ed64d7a6d5339c08baad15c7ae8122932b0b"
+    },
+    {
+      "path": "packages/telemetry/src/index.ts",
+      "sha256": "5a28d27984998e87cef74eab2643beb42ce475bd4d84df9f0b2e9e02c3edc81a",
+      "shellBlob": "35581408bafa444a6a86de4cbc44f7a6c8a4290c"
+    },
+    {
+      "path": "packages/telemetry/src/schemas.ts",
+      "sha256": "0926a778b759b225d2ae38c90a7ebd5ecd4f523ff01889caf5e1b810cfbbf244",
+      "shellBlob": "8d284a0eb55e83e8663e347e8766c93d469d9189"
+    },
+    {
+      "path": "packages/telemetry/src/sink.ts",
+      "sha256": "10c21e85de1c21072e1a5e9006cb821cb96b364599ea5e5dc22afde6e8a0382f",
+      "shellBlob": "7f36f99b496c6055c68853ad7fdcaddc8ebcdf7c"
+    },
+    {
+      "path": "packages/telemetry/src/sql.ts",
+      "sha256": "b9c9d0cad60406b6b4646831ea902f8c146635d427aab8f5481ff4fd90f5479f",
+      "shellBlob": "1cfab8ecf367fee4bf0cd54897041e1146bf842a"
+    },
+    {
+      "path": "packages/telemetry/test/dataset.test.ts",
+      "sha256": "e2ccb01a56ea426b15487b7fb192ec2044d133b3a9bca711d573bcf302feed3b",
+      "shellBlob": "fa5a4becf310d034fd9107a053c072b063d2a0f4"
+    },
+    {
+      "path": "packages/telemetry/test/events.test.ts",
+      "sha256": "6a51d11e6d9080116b49a0deba4f41cfb61dc89315095dfe07fa753deaf815ec",
+      "shellBlob": "8660bb609efa0cc045fa77f6596550fafb54c3c4"
+    },
+    {
+      "path": "packages/telemetry/test/sink.test.ts",
+      "sha256": "019ea94b5eada58adc276edebe272bddea2a690495dede24913254e28ef1647c",
+      "shellBlob": "aeef0ffb4bcbf0bdbfbb866c05d8d68213a9e67f"
+    },
+    {
+      "path": "packages/telemetry/test/sql.test.ts",
+      "sha256": "1d0ad6611e9f0539ab1411e153bef60eacf10d52f4c21bf57710e09ebc51ff52",
+      "shellBlob": "3d29032428ded07db07b1ef40a7d278c86797f44"
+    },
+    {
+      "path": "packages/telemetry/tsconfig.build.json",
+      "sha256": "b0081d6b8052b6a5feb19160953e0b8b3dfc123312ec0068dcf5154ace537ae4"
+    },
+    {
+      "path": "packages/telemetry/tsconfig.json",
+      "sha256": "94eb2bf3066a240cb21f1c39db12085514e517fe89f6b22e0225689ca4380e23",
+      "shellBlob": "fe19046c4cb29ef0a3e2b551f02840e1a68dbd41"
+    },
+    {
+      "path": "packages/telemetry/vitest.config.ts",
+      "sha256": "50baeff8569b72990895c2f5cda5fcc48d8fb7d82416a989a8c0d66596a9b503",
+      "shellBlob": "81cbdae16db68db9d970be084183c417f37a1100"
+    }
+  ],
+  "exports": {
+    ".": {
+      "values": [
+        "DATASETS",
+        "JOBS",
+        "MAX_BLOBS",
+        "MAX_BLOB_BYTES",
+        "MAX_DOUBLES",
+        "MAX_INDEX_BYTES",
+        "MAX_POINTS_PER_INVOCATION",
+        "REQUESTS",
+        "acquisitionOf",
+        "acquisitionSummarySql",
+        "byteLength",
+        "defineDataset",
+        "jobEvent",
+        "jobSummarySql",
+        "outcomeOf",
+        "rawQuery",
+        "requestEvent",
+        "requestSummarySql",
+        "selectList",
+        "sink",
+        "toDataPoint",
+        "truncateBytes"
+      ],
+      "types": [
+        "Acquisition",
+        "AcquisitionSource",
+        "AnalyticsEngineLike",
+        "ClientKind",
+        "DatasetSchema",
+        "EventFor",
+        "JobFields",
+        "RequestFields",
+        "Sink",
+        "WriteOutcome"
+      ]
+    }
+  }
+}

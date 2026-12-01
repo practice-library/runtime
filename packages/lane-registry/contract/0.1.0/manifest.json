@@ -1,0 +1,93 @@
+{
+  "package": "@easyly/lane-registry",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "packages/lane-registry/dist/bin.d.ts",
+      "sha256": "43e818adf60173644896298637f47b01d5819b17eda46eaa32d0c7d64724d012"
+    },
+    {
+      "path": "packages/lane-registry/dist/bin.js",
+      "sha256": "b3993bf6e978ce3e3a6df352f74a2dc71f9a3cabf31c963a9546f268d0264241"
+    },
+    {
+      "path": "packages/lane-registry/dist/cli.d.ts",
+      "sha256": "c0f44aebbc0edea2984be3d41690c0c572e3e331e3c2d7966afc5ef5f0b4c826"
+    },
+    {
+      "path": "packages/lane-registry/dist/cli.js",
+      "sha256": "5b1fdb148758141b5b6ae0f6936214110ebac88eef8e63bf8f229541b4a00f99"
+    },
+    {
+      "path": "packages/lane-registry/dist/index.d.ts",
+      "sha256": "516f609495b6e73818e6518d96a90fcb312d55a3fd78b8b0f7b1d90b3f2fa549"
+    },
+    {
+      "path": "packages/lane-registry/dist/index.js",
+      "sha256": "f27954aa0d256d16ab2776cc04578b509b1d9525677d45b8ee61a7a9429dcf1f"
+    },
+    {
+      "path": "packages/lane-registry/package.json",
+      "sha256": "1a2507db87168215af58924e3a12b2f3ef01353820bd1756762b0f1ab25c2f9c"
+    },
+    {
+      "path": "packages/lane-registry/src/bin.ts",
+      "sha256": "772f890ea8c908b778a5a53cb2fc7953b1d16663dee6947765b671b311942c9f"
+    },
+    {
+      "path": "packages/lane-registry/src/cli.ts",
+      "sha256": "82973d500f8146f0173fa57f68cb7c76fb10eae593fed6292eaef727bd5e4f06"
+    },
+    {
+      "path": "packages/lane-registry/src/index.ts",
+      "sha256": "f866d5c37fb6d2b3570f81996f98284d9f08ec717a2254e93ad93cb656abf9ea"
+    },
+    {
+      "path": "packages/lane-registry/test/cli.test.ts",
+      "sha256": "c8fbc60e0163410b4f4d1db3a34f51f6e7a88f4c1147bfb36289e2b6c2bc9f93"
+    },
+    {
+      "path": "packages/lane-registry/test/compose.test.ts",
+      "sha256": "2b2c796bb7358a9c5cd81c113d2776e381954d679523d2ae20b75ffdcfe71446"
+    },
+    {
+      "path": "packages/lane-registry/test/fixtures.ts",
+      "sha256": "d531f56145e9f96954662df2c00efd52083038e99b8609831094771aab2f740a"
+    },
+    {
+      "path": "packages/lane-registry/test/join.test.ts",
+      "sha256": "a2a626037e56cf1516fc01aef1ac3696a08c9d16dd22f0fa67edb4a6b8670fd6"
+    },
+    {
+      "path": "packages/lane-registry/tsconfig.build.json",
+      "sha256": "b0081d6b8052b6a5feb19160953e0b8b3dfc123312ec0068dcf5154ace537ae4"
+    },
+    {
+      "path": "packages/lane-registry/tsconfig.json",
+      "sha256": "75cc0fd43a24a67017d3c5868e021e20a19c1271b4593474aac76cf460f46f92"
+    },
+    {
+      "path": "packages/lane-registry/vitest.config.ts",
+      "sha256": "ba3d58630de6cd29549ca415a804d893948eb8a41133dec64e8388349b164486"
+    }
+  ],
+  "exports": {
+    ".": {
+      "values": [
+        "composeLaneConfig",
+        "parseJoin",
+        "rowForOrder",
+        "rowGrants",
+        "sensitivitiesOf"
+      ],
+      "types": [
+        "LaneConfig",
+        "LaneJoin",
+        "LaneRegistration",
+        "LaneRegistryCode",
+        "LaneRegistryFault",
+        "LaneSettings"
+      ]
+    }
+  }
+}

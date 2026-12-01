@@ -1,0 +1,23 @@
+{
+  "lane": "salon",
+  "vertical": "salon",
+  "packId": "nic2025:123456",
+  "joinChoice": "salon",
+  "grantSku": "",
+  "verbs": [
+    "book"
+  ],
+  "helpKey": "help",
+  "flowAliases": {
+    "book": [
+      "b"
+    ]
+  },
+  "sensitivity": "low",
+  "join": {
+    "vertical": "salon",
+    "labelKey": "label",
+    "nameAskKey": "ask",
+    "order": 1
+  }
+}

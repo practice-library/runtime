@@ -1,0 +1,55 @@
+{
+  "package": "@easyly/redaction",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "packages/redaction/dist/index.d.ts",
+      "sha256": "8b0a23ee29fcd99d853d832468d87ab8f4659b81d2f9a227e1a483e82fcbc6ba"
+    },
+    {
+      "path": "packages/redaction/dist/index.js",
+      "sha256": "ced4306d589cf85b01ee0171d253a707d1225401668f06420dcc9c7e5c55b116"
+    },
+    {
+      "path": "packages/redaction/package.json",
+      "sha256": "b187d87c2cd093fcb5a12461eb3ff73923e3f3ee95f37aed4a6c8e992bc7ba27"
+    },
+    {
+      "path": "packages/redaction/redaction-set.json",
+      "sha256": "28ee614609f2239741af36e3d55d7850964903544cf1480b589d175684a0eca3"
+    },
+    {
+      "path": "packages/redaction/src/index.ts",
+      "sha256": "db4409f1dbf006773049163dcccbbff9208a01ef1a93ec70aa7b4ce3a19a19ba"
+    },
+    {
+      "path": "packages/redaction/test/redaction-fu1.test.ts",
+      "sha256": "c174bea8bc706bcef2b21bc6a3493e85fd4507d0441d940e051857863a45e311"
+    },
+    {
+      "path": "packages/redaction/test/redaction.test.ts",
+      "sha256": "35602ce3a7a3413f360102ffbd423029bfc1c1052c9bec751b546b1d1a48840f"
+    },
+    {
+      "path": "packages/redaction/tsconfig.build.json",
+      "sha256": "b0081d6b8052b6a5feb19160953e0b8b3dfc123312ec0068dcf5154ace537ae4"
+    },
+    {
+      "path": "packages/redaction/tsconfig.json",
+      "sha256": "05ed57f7be69c251feadbdddf2f831f5d66e90c0cc164d5098a4c855b104a946"
+    },
+    {
+      "path": "packages/redaction/vitest.config.ts",
+      "sha256": "ba3d58630de6cd29549ca415a804d893948eb8a41133dec64e8388349b164486"
+    }
+  ],
+  "exports": {
+    ".": {
+      "values": [
+        "MAX_STRING_LENGTH",
+        "redact"
+      ],
+      "types": []
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "name": "@easyly/send-attempts",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "The send-attempt store's binding: recordOutbound makes one RPC call and back and holds no rule.",
+  "exports": { ".": "./dist/index.js" },
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "contract"],
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "true"
+  },
+  "devDependencies": {
+    "@vitest/coverage-v8": "^2.1.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.1.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ThePandoraBox/easyly-runtime",
+    "directory": "packages/send-attempts"
+  }
+}

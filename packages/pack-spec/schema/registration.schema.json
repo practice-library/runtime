@@ -1,0 +1,38 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "urn:easyly:schema:pack-spec.registration:0.1.0",
+  "title": "A pack's registration: one row of the lane registry",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["lane", "vertical", "packId", "joinChoice", "grantSku", "verbs", "helpKey", "flowAliases", "sensitivity"],
+  "properties": {
+    "lane": { "allOf": [{ "$ref": "#/$defs/id" }, { "not": { "enum": ["founder", "unjoined"] } }] },
+    "vertical": { "$ref": "#/$defs/id" },
+    "packId": { "type": "string", "pattern": "^nic2025:[0-9]{6}$" },
+    "joinChoice": { "$ref": "#/$defs/id" },
+    "grantSku": { "$ref": "#/$defs/name" },
+    "verbs": { "type": "array", "items": { "type": "string" } },
+    "helpKey": { "$ref": "#/$defs/name" },
+    "flowAliases": {
+      "type": "object",
+      "propertyNames": { "not": { "const": "__proto__" } },
+      "additionalProperties": { "type": "array", "items": { "type": "string" } }
+    },
+    "sensitivity": { "$ref": "#/$defs/name" },
+    "join": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["vertical", "labelKey", "nameAskKey", "order"],
+      "properties": {
+        "vertical": { "$ref": "#/$defs/id" },
+        "labelKey": { "$ref": "#/$defs/name" },
+        "nameAskKey": { "$ref": "#/$defs/name" },
+        "order": { "type": "integer", "minimum": 1 }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{0,31}$" },
+    "name": { "type": "string", "minLength": 1 }
+  }
+}

@@ -1,0 +1,55 @@
+name: pr
+
+# Pull-request checks for this repository: build, lint, tests with coverage, the coverage floor and the contract gate.
+# No secret, no deploy, no publish.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: build, lint, coverage, contract gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Actions are pinned by full commit id.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      # The pnpm version is the one package.json pins ("packageManager": "pnpm@9.0.0"); corepack reads it.
+      - run: corepack enable
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Install scripts (pnpm rebuild -r, every workspace package)
+        run: pnpm rebuild -r
+      - name: Build
+        run: pnpm -r run build
+
+      - name: Lint
+        run: pnpm -r run lint
+
+      # The packages' tests with coverage.
+      - name: Package tests with coverage
+        run: pnpm -r run test:coverage
+
+      # The coverage floor: each unit may not cover less than coverage-baseline.json holds.
+      - name: Coverage floor
+        run: node scripts/check.mjs coverage-baseline.json
+
+      # The contract gate. Every file of test/ by glob: Node 22 runs a bare
+      # directory argument as one module, not as a folder of tests.
+      - name: Contract gate
+        run: node --test "test/*.test.mjs"

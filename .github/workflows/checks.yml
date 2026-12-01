@@ -1,0 +1,74 @@
+# Generated from templates/consumer/.github/workflows/checks.yml and policy/constants.json by scripts/render.sh. Do not edit.
+name: checks
+# Calls practice-library/.github's reusable workflows at one pinned commit. The gate's needs must
+# equal the jobs in .github/required-checks.json.
+on:
+  pull_request:
+    branches: [main]
+    # labeled and unlabeled re-run schema-loosening when a maintainer adds or removes its label.
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  discover:
+    uses: practice-library/.github/.github/workflows/discover.yml@fa14c82916585c4e3357985a0433e60123f3b91d # E16 source: org pin, issue 23
+    with:
+      check: schema-check
+  schema-check:
+    needs: [discover]
+    strategy:
+      fail-fast: false
+      matrix:
+        include: ${{ fromJSON(needs.discover.outputs.targets) }}
+    uses: practice-library/.github/.github/workflows/schema-check.yml@fa14c82916585c4e3357985a0433e60123f3b91d # E16 source: org pin, issue 23
+    # Every key a check.json row may carry, generated from the checks row so none is dropped.
+    with:
+      schema: ${{ matrix.schema }}
+      instances: ${{ matrix.instances }}
+      resolve: ${{ matrix.resolve }}
+      guards: ${{ matrix.guards }}
+      expect: ${{ matrix.expect }}
+      each: ${{ matrix.each }}
+      mode: ${{ matrix.mode }}
+      resolve-ids: ${{ matrix.resolve-ids }}
+  leak-scan:
+    uses: practice-library/.github/.github/workflows/leak-scan.yml@fa14c82916585c4e3357985a0433e60123f3b91d # E16 source: org pin, issue 23
+  denylist:
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: practice-library/.github/.github/workflows/guard.yml@fa14c82916585c4e3357985a0433e60123f3b91d # E16 source: org pin, issue 23
+    with:
+      guard: denylist
+  removed-paths:
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: practice-library/.github/.github/workflows/guard.yml@fa14c82916585c4e3357985a0433e60123f3b91d # E16 source: org pin, issue 23
+    with:
+      guard: removed-paths
+  release-note:
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: practice-library/.github/.github/workflows/guard.yml@fa14c82916585c4e3357985a0433e60123f3b91d # E16 source: org pin, issue 23
+    with:
+      guard: release-note
+  schema-loosening:
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: practice-library/.github/.github/workflows/guard.yml@fa14c82916585c4e3357985a0433e60123f3b91d # E16 source: org pin, issue 23
+    with:
+      guard: schema-loosening
+  gate:
+    if: always()
+    needs: [discover, schema-check, leak-scan, denylist, removed-paths, release-note, schema-loosening]
+    uses: practice-library/.github/.github/workflows/gate.yml@fa14c82916585c4e3357985a0433e60123f3b91d # E16 source: org pin, issue 23
+    with:
+      needs: ${{ toJSON(needs) }}

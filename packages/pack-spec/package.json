@@ -1,0 +1,38 @@
+{
+  "name": "@easyly/pack-spec",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "The pack spec's two JSON Schemas (draft 2020-12), the checks that read a pack's data parts against them, and the generator of the pack's bundle and provenance.",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "types": "./dist/index.d.ts",
+  "bin": {
+    "easyly-pack": "./dist/bin.js"
+  },
+  "files": ["dist", "schema", "contract"],
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.build.json",
+    "types": "node scripts/types.mjs",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "true"
+  },
+  "dependencies": {
+    "ajv": "8.20.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "^2.1.0",
+    "json-schema-to-typescript": "16.0.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.1.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ThePandoraBox/easyly-runtime",
+    "directory": "packages/pack-spec"
+  }
+}

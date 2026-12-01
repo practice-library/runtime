@@ -1,0 +1,4 @@
+{
+  "schema": "packages/pack-spec/schema/registration.schema.json",
+  "instances": "packages/pack-spec/cases/registration/type-pass.json"
+}

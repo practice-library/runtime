@@ -1,0 +1,49 @@
+{
+  "package": "@easyly/send-attempts",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "packages/send-attempts/dist/index.d.ts",
+      "sha256": "0ca7e8466d3c725ba4ce55c509aa9c22823c4b7526115a43c4a1484423c91296"
+    },
+    {
+      "path": "packages/send-attempts/dist/index.js",
+      "sha256": "e13abcabc5ceb178e7539abd5c72e41d914dfba66143fde372c128802ad5b695"
+    },
+    {
+      "path": "packages/send-attempts/package.json",
+      "sha256": "2bc080176fde5e60d8c678794464bf72f65847d4e1470eb48caf56d6e82d5e07"
+    },
+    {
+      "path": "packages/send-attempts/src/index.ts",
+      "sha256": "80ea9f4b691f21be404a1adeedf02a0fac7dcc59f1695609679ad6e833815404"
+    },
+    {
+      "path": "packages/send-attempts/test/send-attempts.test.ts",
+      "sha256": "490555de2c64c3e4ad26edada5616497944dec192b547583d29e53720acf13d4"
+    },
+    {
+      "path": "packages/send-attempts/tsconfig.build.json",
+      "sha256": "b0081d6b8052b6a5feb19160953e0b8b3dfc123312ec0068dcf5154ace537ae4"
+    },
+    {
+      "path": "packages/send-attempts/tsconfig.json",
+      "sha256": "3f12d0491a6cb07ddaf9bd82cd59e18f0d171900c5e626e6b901d1df0509696d"
+    },
+    {
+      "path": "packages/send-attempts/vitest.config.ts",
+      "sha256": "ba3d58630de6cd29549ca415a804d893948eb8a41133dec64e8388349b164486"
+    }
+  ],
+  "exports": {
+    ".": {
+      "values": [
+        "recordOutbound"
+      ],
+      "types": [
+        "RecordOutboundInput",
+        "SendAttemptResult"
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "@easyly/telemetry",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Worker telemetry that lands in Cloudflare Analytics Engine and never in Supabase. Named fields mapped onto AE's positional blob/double slots from one declared schema, with the platform's own limits enforced in front of a silent drop.",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": ["dist", "contract"],
+  "scripts": {
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "true",
+    "build": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.build.json"
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "@vitest/coverage-v8": "^2.1.0",
+    "@cloudflare/workers-types": "^4.20250109.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ThePandoraBox/easyly-runtime",
+    "directory": "packages/telemetry"
+  }
+}

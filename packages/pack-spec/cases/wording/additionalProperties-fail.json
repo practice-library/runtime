@@ -1,0 +1,22 @@
+{
+  "entries": {
+    "key_1": {
+      "roman": {
+        "text": "t",
+        "checkedBy": "a",
+        "checkedAt": "b"
+      },
+      "devanagari": {
+        "text": "t",
+        "checkedBy": "a",
+        "checkedAt": "b"
+      },
+      "gurmukhi": {
+        "text": "t",
+        "checkedBy": "a",
+        "checkedAt": "b"
+      }
+    }
+  },
+  "extra": 1
+}

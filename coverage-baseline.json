@@ -1,0 +1,44 @@
+{
+  "packages/error-capture": {
+    "statements": 100,
+    "branches": 97.43,
+    "functions": 100,
+    "lines": 100
+  },
+  "packages/lane-registry": {
+    "statements": 96.31,
+    "branches": 97.18,
+    "functions": 93.33,
+    "lines": 96.31
+  },
+  "packages/pack-spec": {
+    "statements": 96.31,
+    "branches": 92.92,
+    "functions": 94.44,
+    "lines": 96.31
+  },
+  "packages/redaction": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
+  "packages/role-gate": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
+  "packages/send-attempts": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
+  "packages/telemetry": {
+    "statements": 99.57,
+    "branches": 98.13,
+    "functions": 95.45,
+    "lines": 99.57
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "marker": "[redacted]",
+  "fields": [
+    "details",
+    "farmer_name",
+    "farmer_number",
+    "trader_name",
+    "trader_number",
+    "buyer_name",
+    "buyer_number",
+    "patient_name",
+    "patient_number",
+    "authorization",
+    "cookie",
+    "password",
+    "secret",
+    "token"
+  ],
+  "paths": [
+    "context.request.query",
+    "context.request.body"
+  ],
+  "patterns": [
+    {
+      "name": "email-address",
+      "regex": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+      "example": "probe-person@example.invalid"
+    },
+    {
+      "name": "bearer-token",
+      "regex": "[Bb][Ee][Aa][Rr][Ee][Rr]\\s+[A-Za-z0-9._~+/=-]+",
+      "example": "Bearer probe-token-value"
+    },
+    {
+      "name": "phone-number",
+      "regex": "\\+?\\d[\\d -]{8,}\\d",
+      "example": "+00 0000 000000"
+    },
+    {
+      "name": "pg-key-value",
+      "regex": "Key \\([^)]*\\)=\\([^)]*\\)",
+      "example": "Key (col)=(val)"
+    },
+    {
+      "name": "basic-credentials",
+      "regex": "[Bb][Aa][Ss][Ii][Cc]\\s+[A-Za-z0-9+/]{2,}={0,2}",
+      "example": "Basic ZXhhbXBsZS11c2VyOmV4YW1wbGUtcGFzcy0wMDAw"
+    }
+  ]
+}

@@ -1,0 +1,29 @@
+{
+  "name": "@easyly/lane-registry",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "The lane registry's logic, written once for every pack: the registrations and the host's settings composed into one configuration, the optional join parsed, the row offered at a menu number, the registered-row grant test, and the command that writes or checks the generated file.",
+  "exports": { ".": "./dist/index.js" },
+  "types": "./dist/index.d.ts",
+  "bin": { "easyly-lane-registrations": "./dist/bin.js" },
+  "files": ["dist", "contract"],
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "true"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "^2.1.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.1.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ThePandoraBox/easyly-runtime",
+    "directory": "packages/lane-registry"
+  }
+}

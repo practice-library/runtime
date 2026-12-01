@@ -1,0 +1,28 @@
+{
+  "name": "@easyly/redaction",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "The redaction set of the library and its redactor: one list of the fields, key paths and text patterns that must never leave the process in an error capture or a telemetry event, kept as data in redaction-set.json, and the function that returns a copy of a value with each of them replaced by the marker. It never throws: on an internal error it returns the marker alone.",
+  "exports": { ".": "./dist/index.js" },
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "contract", "redaction-set.json"],
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "true"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "^2.1.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.1.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ThePandoraBox/easyly-runtime",
+    "directory": "packages/redaction"
+  }
+}

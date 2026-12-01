@@ -1,0 +1,28 @@
+{
+  "name": "@easyly/error-capture",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "description": "Uncaught server errors, recorded where an operator can see them: the fingerprint of an error (which includes the app, so two apps failing on the same route cannot collide), the never-throwing capture, and a probe that tells \"nothing has failed\" from \"the recorder is broken\".",
+  "exports": { ".": "./dist/index.js" },
+  "types": "./dist/index.d.ts",
+  "files": ["dist", "contract"],
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "true"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "^2.1.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.1.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ThePandoraBox/easyly-runtime",
+    "directory": "packages/error-capture"
+  }
+}
