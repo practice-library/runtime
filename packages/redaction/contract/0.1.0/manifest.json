@@ -12,7 +12,7 @@
     },
     {
       "path": "packages/redaction/package.json",
-      "sha256": "b187d87c2cd093fcb5a12461eb3ff73923e3f3ee95f37aed4a6c8e992bc7ba27"
+      "sha256": "9a9b42f91654a0adb8d69d27efc70f0c7dcb8ebbf47b0c7ec1fd3258a31361e6"
     },
     {
       "path": "packages/redaction/redaction-set.json",
