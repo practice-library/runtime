@@ -1,0 +1,57 @@
+name: publish
+
+# Manual npm publish with trusted publishing (OIDC) and provenance.
+# No secret and no token: npm exchanges the run's OIDC identity for publish rights.
+# The package name is read from package.json at run time; it is written nowhere here.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    name: test and publish
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      # Actions are pinned by full commit id.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      # The pnpm version is the one package.json pins; corepack reads it.
+      - run: corepack enable
+
+      # The registry value is read from the runner's npm default, so no address is typed here.
+      - name: Read registry
+        id: registry
+        run: echo "url=$(npm config get registry)" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: ${{ steps.registry.outputs.url }}
+
+      - name: Install
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Install scripts (pnpm rebuild -r, every workspace package)
+        run: pnpm rebuild -r
+      - name: Build
+        run: pnpm -r run build
+
+      # The repo's own test script, as pr.yml runs it.
+      - name: Package tests with coverage
+        run: pnpm -r run test:coverage
+      - name: Coverage floor
+        run: node scripts/check.mjs coverage-baseline.json
+      - name: Contract gate
+        run: node --test "test/*.test.mjs"
+
+      - name: Publish
+        run: |
+          name="$(node -p "require('./package.json').name")"
+          echo "publishing the package named in package.json: ${name}"
+          npm publish --provenance --access public
