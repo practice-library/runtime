@@ -1,5 +1,5 @@
 {
-  "package": "@easyly/role-gate",
+  "package": "@practice-library/role-gate",
   "version": "0.1.0",
   "files": [
     {
@@ -12,7 +12,7 @@
     },
     {
       "path": "packages/role-gate/package.json",
-      "sha256": "063c2afe21fff7ba372e54996f78628996064db0df1ed8fd0a9051016f0753da"
+      "sha256": "28442c4d235e68f7dacc56324a35e7976ca014d4c2873505a4d3b0b2626ac6d6"
     },
     {
       "path": "packages/role-gate/src/index.ts",
