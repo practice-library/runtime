@@ -1,30 +1,34 @@
 {
-  "package": "@easyly/redaction",
+  "package": "@practice-library/redaction",
   "version": "0.1.0",
   "files": [
     {
       "path": "packages/redaction/dist/index.d.ts",
-      "sha256": "8b0a23ee29fcd99d853d832468d87ab8f4659b81d2f9a227e1a483e82fcbc6ba"
+      "sha256": "e749799f817a59ff4e7892a28e9cc9aec8db5a780d442365d1119edac8521293"
     },
     {
       "path": "packages/redaction/dist/index.js",
-      "sha256": "ced4306d589cf85b01ee0171d253a707d1225401668f06420dcc9c7e5c55b116"
+      "sha256": "a871bf0ac54c0d36177b05f57876fb15f3828c08857b07b7058fa36a0027bb04"
     },
     {
       "path": "packages/redaction/package.json",
-      "sha256": "b187d87c2cd093fcb5a12461eb3ff73923e3f3ee95f37aed4a6c8e992bc7ba27"
+      "sha256": "1d58178fde3573781394b771fcd0f4d67adbf6b6df561276295a9f0a84c1e36c"
     },
     {
       "path": "packages/redaction/redaction-set.json",
-      "sha256": "28ee614609f2239741af36e3d55d7850964903544cf1480b589d175684a0eca3"
+      "sha256": "1904869961d648a418550f3af99b875ef0250ba40e8b58a2bdf19e8bf86a58b4"
     },
     {
       "path": "packages/redaction/src/index.ts",
-      "sha256": "db4409f1dbf006773049163dcccbbff9208a01ef1a93ec70aa7b4ce3a19a19ba"
+      "sha256": "b0ea3b24f519a41eead5674d9e8ea6db5210a0f56abccf5d48818e85f4dffe80"
     },
     {
       "path": "packages/redaction/test/redaction-fu1.test.ts",
       "sha256": "c174bea8bc706bcef2b21bc6a3493e85fd4507d0441d940e051857863a45e311"
+    },
+    {
+      "path": "packages/redaction/test/redaction-fu2.test.ts",
+      "sha256": "aa22e45d4e8bbe8969572e3ca1d4eda5cc7c221ac0d27d5b54ba76a71db8e743"
     },
     {
       "path": "packages/redaction/test/redaction.test.ts",
@@ -46,6 +50,8 @@
   "exports": {
     ".": {
       "values": [
+        "MAX_ARRAY_LENGTH",
+        "MAX_DEPTH",
         "MAX_STRING_LENGTH",
         "redact"
       ],
