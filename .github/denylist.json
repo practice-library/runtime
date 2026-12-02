@@ -122,5 +122,13 @@
     "fd35f30e81861dac16bcb448d58181f654775b601b14b8da3f622e7ab08c6925",
     "fd715170bf3f7149b88f3888995d1bbb4fe8e0965a80a7da62044414260e8202",
     "ff635093aedb941316c24bbb200f0391e9a88598c440fb876a856b9ec92c9faa"
+  ],
+  "exemptPaths": [
+    {
+      "glob": "LICENSE",
+      "terms": [
+        "e1781dccfca21bebbc8fb77cc8354fd5f66405e01db927467f570f54c48fbf9e"
+      ]
+    }
   ]
 }
