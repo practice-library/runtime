@@ -11,6 +11,16 @@ import list from "../redaction-set.json" with { type: "json" };
  * must stay under is a ceiling that a test may supply.
  */
 export const MAX_STRING_LENGTH = 10000;
+/**
+ * The deepest container the redactor walks: the value passed to `redact` is at depth 0 and each object key and each array item is one
+ * deeper. A container below this depth is replaced by the marker, so a deeply nested input cannot exhaust the stack.
+ */
+export const MAX_DEPTH = 32;
+/**
+ * The most items of one array the redactor keeps. The items past it are dropped and the marker is appended as the last element, so an
+ * array of any length gives a result of at most this length plus one.
+ */
+export const MAX_ARRAY_LENGTH = 1000;
 let compiled;
 function compile() {
     if (compiled === undefined) {
@@ -31,26 +41,29 @@ function redactString(text, set) {
         out = out.replace(re, set.marker);
     return out;
 }
-function walk(value, path, seen, set) {
+function walk(value, path, seen, set, depth) {
     if (typeof value === "string")
         return redactString(value, set);
     if (typeof value !== "object" || value === null)
         return value;
     if (value instanceof Date)
         return value;
-    if (seen.has(value))
+    if (depth > MAX_DEPTH || seen.has(value))
         return set.marker;
     seen.add(value);
     try {
-        if (Array.isArray(value))
-            return value.map((item) => walk(item, path, seen, set));
+        if (Array.isArray(value)) {
+            const kept = value.length > MAX_ARRAY_LENGTH ? value.slice(0, MAX_ARRAY_LENGTH) : value;
+            const items = kept.map((item) => walk(item, path, seen, set, depth + 1));
+            return value.length > MAX_ARRAY_LENGTH ? [...items, set.marker] : items;
+        }
         const source = value instanceof Error
             ? { name: value.name, message: value.message, stack: value.stack, ...value }
             : value;
         const out = {};
         for (const key of Object.keys(source)) {
             const here = path === "" ? key.toLowerCase() : `${path}.${key.toLowerCase()}`;
-            out[key] = set.fields.has(key.toLowerCase()) || set.paths.has(here) ? set.marker : walk(source[key], here, seen, set);
+            out[key] = set.fields.has(key.toLowerCase()) || set.paths.has(here) ? set.marker : walk(source[key], here, seen, set, depth + 1);
         }
         return out;
     }
@@ -66,7 +79,7 @@ function walk(value, path, seen, set) {
  */
 export function redact(value) {
     try {
-        return walk(value, "", new WeakSet(), compile());
+        return walk(value, "", new WeakSet(), compile(), 0);
     }
     catch {
         return list.marker;

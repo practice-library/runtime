@@ -1,5 +1,5 @@
 {
-  "package": "@easyly/lane-registry",
+  "package": "@practice-library/lane-registry",
   "version": "0.1.0",
   "files": [
     {
@@ -28,7 +28,7 @@
     },
     {
       "path": "packages/lane-registry/package.json",
-      "sha256": "1a2507db87168215af58924e3a12b2f3ef01353820bd1756762b0f1ab25c2f9c"
+      "sha256": "207d768e337b8fd7f928a763f3e8521194178d024256eee5a964a66d67448d61"
     },
     {
       "path": "packages/lane-registry/src/bin.ts",
