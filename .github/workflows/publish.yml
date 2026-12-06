@@ -14,6 +14,7 @@ jobs:
   publish:
     name: test and publish
     runs-on: ubuntu-latest
+    # E16 source: the job time limit is a plain workflow setting, chosen for this job, not read from any file
     timeout-minutes: 20
     steps:
       # E16 source: actions are pinned by full commit id, release commit of the named tag
@@ -32,6 +33,7 @@ jobs:
       # E16 source: actions are pinned by full commit id, release commit of the named tag
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
+          # E16 source: Node major for the build, chosen for this job; setup-node installs it
           node-version: 22
           cache: pnpm
           registry-url: ${{ steps.registry.outputs.url }}
@@ -71,6 +73,11 @@ jobs:
               exit 1
             fi
           done
+
+      # Trusted publishing (OIDC) needs npm 11.5.1 or newer; the runner's Node 22 bundles npm 10.9.x.
+      # E16 source: npm 11.5.1 is the first release with OIDC trusted publishing; one exact version, not a range
+      - name: Install npm for trusted publishing
+        run: npm install --global npm@11.5.1
 
       - name: Publish
         run: |
