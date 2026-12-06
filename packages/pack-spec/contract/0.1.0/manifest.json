@@ -1,5 +1,5 @@
 {
-  "package": "@easyly/pack-spec",
+  "package": "@practice-library/pack-spec",
   "version": "0.1.0",
   "files": [
     {
@@ -220,7 +220,7 @@
     },
     {
       "path": "packages/pack-spec/package.json",
-      "sha256": "a158dc5a96efb0fa7ebc776830446a08f87649e21ecf0ce7723a0ab603f21a0f"
+      "sha256": "75798c04f5707638d29c4b49787b75239d64d1d95a00cb9e6426006223fd62f1"
     },
     {
       "path": "packages/pack-spec/schema/registration.schema.json",
@@ -256,7 +256,7 @@
     },
     {
       "path": "packages/pack-spec/test/cli.test.ts",
-      "sha256": "6f6c1028dcda9b6a039bb5587c448e32e30d8eafe7499962adc4f140953ec1dc"
+      "sha256": "a404b70e26e6c60b698c799dfeb10ce65eb507ef14ca2f77e1443d3d28382ea8"
     },
     {
       "path": "packages/pack-spec/test/fixtures.ts",

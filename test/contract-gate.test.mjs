@@ -25,8 +25,8 @@ const PLAN = '~/orca/w/decisions/cto-library-extraction-plan-2026-11-21-v4.md';
 const PLAN_SHA256 = 'f5534e8657b31c43d1db1ed195cc51c00858beddd5900ed2c984d37913973a2a';
 
 const KEYS = ['package', 'version', 'sourceRepository', 'sourceCommit', 'plan', 'planSha256', 'files', 'exports'];
-// A file the runtime added: its dist and its tsconfig.build.json. They are held to their sha256 alone, as a written-new file is.
-const ADDED = /^packages\/[a-z-]+\/(dist\/|tsconfig\.build\.json$)/;
+// A file the runtime added: its dist, its tsconfig.build.json, and its renamed package.json. These files are held to their sha256 alone.
+const ADDED = /^packages\/[a-z-]+\/(dist\/|tsconfig\.build\.json$|package\.json$)/;
 
 const read = (p) => readFileSync(join(ROOT, p));
 const readText = (p) => readFileSync(join(ROOT, p), 'utf8');

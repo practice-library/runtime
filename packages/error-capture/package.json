@@ -1,5 +1,5 @@
 {
-  "name": "@easyly/error-capture",
+  "name": "@practice-library/error-capture",
   "version": "0.2.0",
   "private": true,
   "type": "module",
