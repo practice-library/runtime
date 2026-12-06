@@ -1,5 +1,5 @@
 {
-  "package": "@easyly/telemetry",
+  "package": "@practice-library/telemetry",
   "version": "0.1.0",
   "sourceRepository": "ThePandoraBox/easyly-shell",
   "sourceCommit": "f19edcce4c4e155078a0683ff21b55180c97da9c",
@@ -56,8 +56,7 @@
     },
     {
       "path": "packages/telemetry/package.json",
-      "sha256": "a505011361a4557fe1c5980faa2318c43670d2a772e4a2ad73020a9cb7cb5d4c",
-      "shellBlob": "815fb1fcb28d74b0bd4ddb555373a16546f55dd3"
+      "sha256": "582de4c3b995a99c145f94b607326648dcfdbfd230bed143ecf8dd99fea824cd"
     },
     {
       "path": "packages/telemetry/src/dataset.ts",

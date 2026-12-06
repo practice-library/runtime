@@ -2,6 +2,7 @@ import { appendFileSync, existsSync, readFileSync, renameSync, rmSync, writeFile
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import { runCli } from "../src/cli";
+import packageMetadata from "../package.json" with { type: "json" };
 import { FACTS_FILE, facts, makePackage, registration } from "./fixtures";
 
 function run(args: string[]) {
@@ -105,7 +106,7 @@ describe("easyly-pack gen", () => {
     expect(Object.keys(bundle)).toEqual(["facts", "packId", "registration", "wording"]);
     expect(bundle.facts).toEqual(facts);
     const prov = JSON.parse(readFileSync(join(dir, "generated/generated.json"), "utf8"));
-    expect(prov.generator).toEqual({ package: "@easyly/pack-spec", version: (JSON.parse(readFileSync(new URL("../package.json", import.meta.url), "utf8")) as { version: string }).version });
+    expect(prov.generator).toEqual({ package: "@practice-library/pack-spec", version: packageMetadata.version });
     expect(prov.inputs.map((x: { path: string }) => x.path)).toEqual([FACTS_FILE, "packs/wording.json", "registration.json"]);
   });
 
