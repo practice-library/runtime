@@ -1,5 +1,5 @@
 {
-  "name": "easyly-runtime",
+  "name": "@practice-library/runtime",
   "private": true,
   "packageManager": "pnpm@9.0.0",
   "engines": {
@@ -7,7 +7,7 @@
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
-    "publint": "0.3.10",
+    "publint": "0.3.25",
     "typescript": "^5.5.0"
   }
 }

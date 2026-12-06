@@ -14,7 +14,15 @@
     "cookie",
     "password",
     "secret",
-    "token"
+    "token",
+    "api_token",
+    "access_token",
+    "refresh_token",
+    "set-cookie",
+    "client_secret",
+    "private_key",
+    "x-api-key",
+    "userpassword"
   ],
   "paths": [
     "context.request.query",
@@ -23,7 +31,7 @@
   "patterns": [
     {
       "name": "email-address",
-      "regex": "[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}",
+      "regex": "(?:(?<![A-Za-z0-9._%+-])[A-Za-z0-9._%+-]+|[A-Za-z0-9._%+-]{1,64})@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}(?:[A-Za-z0-9._%+-]*@[A-Za-z0-9.-]+\\.[A-Za-z]{2,})*",
       "example": "probe-person@example.invalid"
     },
     {
@@ -33,12 +41,12 @@
     },
     {
       "name": "phone-number",
-      "regex": "\\+?\\d[\\d -]{8,}\\d",
+      "regex": "(?<![\\w-])(?!\\d{8}-\\d{4}-\\d{4}-\\d{4}-\\d{12})\\+?\\d(?:[ -]*\\d){9,}(?!\\w|[:-]\\w)",
       "example": "+00 0000 000000"
     },
     {
       "name": "pg-key-value",
-      "regex": "Key \\([^)]*\\)=\\([^)]*\\)",
+      "regex": "Key \\((?:[^)]{0,256}\\)=\\((?:[^)]{0,256}(?:\\)|$)|[^)]{257}[^)]*\\)?)|[^)]{257}[^)]*(?:\\)=\\([^)]*\\)?)?)",
       "example": "Key (col)=(val)"
     },
     {

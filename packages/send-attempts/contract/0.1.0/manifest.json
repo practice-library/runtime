@@ -1,5 +1,5 @@
 {
-  "package": "@easyly/send-attempts",
+  "package": "@practice-library/send-attempts",
   "version": "0.1.0",
   "files": [
     {
@@ -12,7 +12,7 @@
     },
     {
       "path": "packages/send-attempts/package.json",
-      "sha256": "2bc080176fde5e60d8c678794464bf72f65847d4e1470eb48caf56d6e82d5e07"
+      "sha256": "c01756330933e0eca73d4ec65a26c6e9f0293d1d9b70a0e5897b8a767157929e"
     },
     {
       "path": "packages/send-attempts/src/index.ts",

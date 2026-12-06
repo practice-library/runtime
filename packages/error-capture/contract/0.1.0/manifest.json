@@ -1,5 +1,5 @@
 {
-  "package": "@easyly/error-capture",
+  "package": "@practice-library/error-capture",
   "version": "0.1.0",
   "sourceRepository": "ThePandoraBox/easyly-shell",
   "sourceCommit": "f19edcce4c4e155078a0683ff21b55180c97da9c",
@@ -16,8 +16,7 @@
     },
     {
       "path": "packages/error-capture/package.json",
-      "sha256": "06e7cf7a26c54fed7444c99295868ad8f8d71bd9087229ab8aca6b30df29d941",
-      "shellBlob": "cc1431099e9ab7ab51fcf1dd2f5fc8504ebaf3c7"
+      "sha256": "77b1ac32a86a7fa8fcd48d46e98422b8378f909a998b9ea42ae1da112b4d0793"
     },
     {
       "path": "packages/error-capture/src/index.ts",
