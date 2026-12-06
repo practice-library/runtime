@@ -4,6 +4,8 @@ Each section is a tag; the date is the tag commit's date.
 
 ## Unreleased
 
+- Rename the workspace root to `@practice-library/runtime` and move all seven packages to the `@practice-library` scope.
+
 - @easyly/error-capture 0.2.0: exports built JavaScript and type files from `dist`, not the source.
 - @easyly/lane-registry 0.2.0: exports built JavaScript and type files from `dist`, and the command `easyly-lane-registrations` runs `dist/bin.js` under Node.
 - @easyly/pack-spec 0.2.0: exports built JavaScript and type files from `dist`, and the command `easyly-pack` runs `dist/bin.js` under Node.
