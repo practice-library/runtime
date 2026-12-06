@@ -16,7 +16,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      # Actions are pinned by full commit id.
+      # E16 source: actions are pinned by full commit id, release commit of the named tag
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
@@ -29,6 +29,7 @@ jobs:
         id: registry
         run: echo "url=$(npm config get registry)" >> "$GITHUB_OUTPUT"
 
+      # E16 source: actions are pinned by full commit id, release commit of the named tag
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
