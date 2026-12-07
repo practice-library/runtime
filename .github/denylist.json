@@ -143,6 +143,20 @@
       "terms": [
         "e1781dccfca21bebbc8fb77cc8354fd5f66405e01db927467f570f54c48fbf9e"
       ]
+    },
+    {
+      "glob": "packages/telemetry/src/acquisition.ts",
+      "terms": [
+        "d749a9cd361cd30cc74367df1c5612f40c0cadb4f354d0d84d72a87a7688b224",
+        "da0d6b29c198cda03f25267a0619de7b58784e3b8f6ca7c75929485ca81645e0"
+      ]
+    },
+    {
+      "glob": "packages/telemetry/dist/acquisition.js",
+      "terms": [
+        "d749a9cd361cd30cc74367df1c5612f40c0cadb4f354d0d84d72a87a7688b224",
+        "da0d6b29c198cda03f25267a0619de7b58784e3b8f6ca7c75929485ca81645e0"
+      ]
     }
   ]
 }
