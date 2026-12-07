@@ -14,18 +14,22 @@ export declare function referrerHostOf(referer: string | null | undefined, selfH
 /**
  * Whether a request looks like a person or a crawler.
  *
- * DELIBERATELY COARSE — two values, not a bot taxonomy. The question this
+ * DELIBERATELY COARSE: two values, not a bot taxonomy. The question this
  * exists to answer is "is the traffic on the front door real", and a field with
- * twenty values answers it worse than one with two. Anything claiming to be a
- * bot, crawler or spider is one; everything else is counted as a person, which
- * is the honest default because a bot that hides is not detectable here anyway
- * and pretending otherwise would put false precision on the number.
+ * twenty values answers it worse than one with two.
  *
- * It matters NOW because a sitemap and a robots.txt pointing at
- * it were added, which by design increases crawler traffic against the very page the
- * numbers are meant to measure.
+ * What counts as a crawler is the CALLER's decision, supplied as `isCrawler`, a
+ * function that takes the lower-cased user-agent and says whether it is one.
+ * This package carries no list of crawler names. With no test supplied it never
+ * reports the crawler kind for a present user-agent: everything is counted as a
+ * person, which is the honest default because a bot that hides is not
+ * detectable here anyway.
+ *
+ * An absent user-agent is always the crawler kind. Every real browser sends
+ * one, so a missing one is a script, and calling it a person would inflate
+ * exactly the number this field protects.
  */
-export declare function clientKindOf(userAgent: string | null | undefined): "human" | "bot";
+export declare function clientKindOf(userAgent: string | null | undefined, isCrawler?: (userAgent: string) => boolean): "human" | "bot";
 /** Two values, never a taxonomy — see `clientKindOf`. */
 export type ClientKind = "human" | "bot";
 /** The three acquisition dimensions, derived from one request. */
@@ -69,9 +73,10 @@ export interface AcquisitionSource {
  * them would not fail anything — it would quietly write `null` and read as
  * "direct traffic from an unknown country", which is a wrong answer rather than
  * a missing one. `requestRecorder` in the host service binds this once per request so
- * a new call site cannot omit it at all.
+ * a new call site cannot omit it at all. `isCrawler` is passed through to
+ * `clientKindOf` unchanged.
  */
-export declare function acquisitionOf(req: AcquisitionSource, selfHost: string): Acquisition;
+export declare function acquisitionOf(req: AcquisitionSource, selfHost: string, isCrawler?: (userAgent: string) => boolean): Acquisition;
 /**
  * The visitor's country, as a two-letter code, or null when it is not known.
  *

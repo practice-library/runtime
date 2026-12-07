@@ -8,11 +8,11 @@
     },
     {
       "path": "packages/telemetry/dist/acquisition.d.ts",
-      "sha256": "8fd54ce9225a38dd7aaccd59e9f3e6d2f83b5a40a25e18f28f7f3def80b40e29"
+      "sha256": "6465b5daa42504ea170125a05f361108487982d71b19796684b52b3ef3b5bf7b"
     },
     {
       "path": "packages/telemetry/dist/acquisition.js",
-      "sha256": "de7aac467602038253319e8a373d08776ad69eb1f16e0b2b58a4115bc9b24935"
+      "sha256": "09fe6872ec7046bb606568dba4f6ced1933773894890f2c4f363b39a7c8e4da0"
     },
     {
       "path": "packages/telemetry/dist/dataset.d.ts",
@@ -68,7 +68,7 @@
     },
     {
       "path": "packages/telemetry/src/acquisition.ts",
-      "sha256": "ac00c7aef89845615cc25e3f3e638303634a660ee417942e77dab68d49f96f8c"
+      "sha256": "41af3ab5a169ea7bf8b46aae265089661046f1330b5a31e775879b66b89d8f3b"
     },
     {
       "path": "packages/telemetry/src/dataset.ts",
@@ -104,8 +104,7 @@
     },
     {
       "path": "packages/telemetry/test/events.test.ts",
-      "sha256": "6a51d11e6d9080116b49a0deba4f41cfb61dc89315095dfe07fa753deaf815ec",
-      "shellBlob": "8660bb609efa0cc045fa77f6596550fafb54c3c4"
+      "sha256": "90d0e1a732e7683db1e8b01bd1924868981458f82a0b0aeb7c6e0aed0a1f3d2e"
     },
     {
       "path": "packages/telemetry/test/sink.test.ts",

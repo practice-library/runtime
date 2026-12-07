@@ -20,7 +20,7 @@ const VERSION = '0.1.0';
 const MANIFEST_OF = (name) => `packages/${name}/contract/${VERSION}/manifest.json`;
 
 // A file the runtime added: its dist, its LICENSE, its tsconfig.build.json, its renamed package.json, and the two telemetry sources split from one file. These files are held to their sha256 alone.
-const ADDED = /^packages\/[a-z-]+\/(dist\/|LICENSE$|tsconfig\.build\.json$|package\.json$)|^packages\/telemetry\/src\/(events|acquisition|index|sink)\.ts$|^packages\/error-capture\/src\/index\.ts$/;
+const ADDED = /^packages\/[a-z-]+\/(dist\/|LICENSE$|tsconfig\.build\.json$|package\.json$)|^packages\/telemetry\/src\/(events|acquisition|index|sink)\.ts$|^packages\/error-capture\/src\/index\.ts$|^packages\/telemetry\/test\/events\.test\.ts$/;
 
 const read = (p) => readFileSync(join(ROOT, p));
 const readText = (p) => readFileSync(join(ROOT, p), 'utf8');

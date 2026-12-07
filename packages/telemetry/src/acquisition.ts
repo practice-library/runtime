@@ -39,42 +39,29 @@ export function referrerHostOf(referer: string | null | undefined, selfHost: str
 /**
  * Whether a request looks like a person or a crawler.
  *
- * DELIBERATELY COARSE — two values, not a bot taxonomy. The question this
+ * DELIBERATELY COARSE: two values, not a bot taxonomy. The question this
  * exists to answer is "is the traffic on the front door real", and a field with
- * twenty values answers it worse than one with two. Anything claiming to be a
- * bot, crawler or spider is one; everything else is counted as a person, which
- * is the honest default because a bot that hides is not detectable here anyway
- * and pretending otherwise would put false precision on the number.
+ * twenty values answers it worse than one with two.
  *
- * It matters NOW because a sitemap and a robots.txt pointing at
- * it were added, which by design increases crawler traffic against the very page the
- * numbers are meant to measure.
+ * What counts as a crawler is the CALLER's decision, supplied as `isCrawler`, a
+ * function that takes the lower-cased user-agent and says whether it is one.
+ * This package carries no list of crawler names. With no test supplied it never
+ * reports the crawler kind for a present user-agent: everything is counted as a
+ * person, which is the honest default because a bot that hides is not
+ * detectable here anyway.
+ *
+ * An absent user-agent is always the crawler kind. Every real browser sends
+ * one, so a missing one is a script, and calling it a person would inflate
+ * exactly the number this field protects.
  */
-export function clientKindOf(userAgent: string | null | undefined): "human" | "bot" {
+export function clientKindOf(
+  userAgent: string | null | undefined,
+  isCrawler?: (userAgent: string) => boolean,
+): "human" | "bot" {
   const ua = (userAgent ?? "").toLowerCase();
-  // Every real browser sends a user-agent. An absent one is a script, and
-  // calling it a person inflates exactly the number this field protects.
   if (!ua) return "bot";
-  return CRAWLER.test(ua) ? "bot" : "human";
+  return isCrawler?.(ua) ? "bot" : "human";
 }
-
-/**
- * LINK-PREVIEW FETCHERS ARE BOTS, and this is the group that is easiest to get
- * wrong — the first draft of this function classified them as people.
- *
- * `facebookexternalhit`, Slackbot, Twitterbot and the rest
- * fetch a page to render a card, not because somebody is reading it. They are
- * TRIGGERED by a human sharing a link, which is what makes counting them as
- * humans so tempting and so wrong: one share can produce several fetches and
- * no visit at all.
- *
- * It matters acutely right now. The Open Graph card these
- * fetchers exist to render was added, so the change that made the link shareable is the
- * same change that put this traffic on the front door. Counting it as arrivals
- * would have shown a jump in visitors caused entirely by our own tag.
- */
-const CRAWLER =
-  /bot|crawl|spider|slurp|headless|preview|monitor|curl|wget|python-|scan|facebookexternalhit|whatsapp|telegram|slack|twitter|linkedin|discord|embedly|quora link|skypeuripreview|vkshare|redditbot/;
 
 /** Two values, never a taxonomy — see `clientKindOf`. */
 export type ClientKind = "human" | "bot";
@@ -120,13 +107,18 @@ export interface AcquisitionSource {
  * them would not fail anything — it would quietly write `null` and read as
  * "direct traffic from an unknown country", which is a wrong answer rather than
  * a missing one. `requestRecorder` in the host service binds this once per request so
- * a new call site cannot omit it at all.
+ * a new call site cannot omit it at all. `isCrawler` is passed through to
+ * `clientKindOf` unchanged.
  */
-export function acquisitionOf(req: AcquisitionSource, selfHost: string): Acquisition {
+export function acquisitionOf(
+  req: AcquisitionSource,
+  selfHost: string,
+  isCrawler?: (userAgent: string) => boolean,
+): Acquisition {
   return {
     referrerHost: referrerHostOf(req.headers.get("referer"), selfHost),
     country: countryOf(req),
-    clientKind: clientKindOf(req.headers.get("user-agent")),
+    clientKind: clientKindOf(req.headers.get("user-agent"), isCrawler),
   };
 }
 

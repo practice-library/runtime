@@ -191,8 +191,30 @@ describe("acquisition, and what it deliberately does not record", () => {
     ["curl/8.4.0", "bot"],
     ["python-requests/2.31.0", "bot"],
     ["Mozilla/5.0 HeadlessChrome/120.0", "bot"],
-  ])("classifies %s as %s", (ua, kind) => {
-    expect(clientKindOf(ua)).toBe(kind);
+  ])("with an injected crawler test, classifies %s as %s", (ua, kind) => {
+    // The package carries no crawler list: the caller supplies the test. Here it
+    // flags exactly the user-agents this table calls bots.
+    expect(clientKindOf(ua, (lower) => kind === "bot" && lower === ua.toLowerCase())).toBe(kind);
+  });
+
+  it("with no crawler test, a present user-agent is never the crawler kind", () => {
+    for (const ua of ["Googlebot/2.1", "curl/8.4.0", "Mozilla/5.0 Chrome/120"]) {
+      expect(clientKindOf(ua)).toBe("human");
+    }
+  });
+
+  it("passes the lower-cased user-agent to the injected test", () => {
+    const seen: string[] = [];
+    clientKindOf("Mixed/Case UA", (ua) => (seen.push(ua), false));
+    expect(seen).toEqual(["mixed/case ua"]);
+  });
+
+  it("does not call the injected test for an absent user-agent", () => {
+    const test = () => {
+      throw new Error("must not be called");
+    };
+    expect(clientKindOf(null, test)).toBe("bot");
+    expect(clientKindOf("", test)).toBe("bot");
   });
 
   it("counts a request with NO user-agent as a bot", () => {
@@ -206,7 +228,9 @@ describe("acquisition, and what it deliberately does not record", () => {
     // The question is "is the traffic on the front door real". A field with
     // twenty values answers it worse than one with two.
     const kinds = new Set(
-      ["Googlebot", "curl/8", "Mozilla/5.0 Chrome/120", "bingbot", ""].map(clientKindOf),
+      ["Googlebot", "curl/8", "Mozilla/5.0 Chrome/120", "bingbot", ""].map((ua) =>
+        clientKindOf(ua, (lower) => lower.length < 10),
+      ),
     );
     expect([...kinds].sort()).toEqual(["bot", "human"]);
   });
@@ -267,6 +291,14 @@ describe("acquisitionOf derives all three from one request", () => {
       country: "IN",
       clientKind: "human",
     });
+  });
+
+  it("passes an injected crawler test through to the client kind", () => {
+    const req = {
+      headers: { get: (name: string) => (name.toLowerCase() === "user-agent" ? "Some Fetcher/1.0" : null) },
+    };
+    expect(acquisitionOf(req, "service.example.org", (ua) => ua.startsWith("some fetcher")).clientKind).toBe("bot");
+    expect(acquisitionOf(req, "service.example.org").clientKind).toBe("human");
   });
 
   it("gives a bare request three honest nulls-or-bot rather than throwing", () => {
