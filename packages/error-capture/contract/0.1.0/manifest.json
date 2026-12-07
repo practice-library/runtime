@@ -8,11 +8,11 @@
     },
     {
       "path": "packages/error-capture/dist/index.d.ts",
-      "sha256": "eb0b26258bd951b210156625719c661b473365f51170fdd65085d39d00d62f6b"
+      "sha256": "a082733dc2b106a3ce9ac3858e13f86fc9c4f30528f06fe785087ea5d6b6b3cb"
     },
     {
       "path": "packages/error-capture/dist/index.js",
-      "sha256": "eea1e249a262611f02d6dc0515695dd66955c017603ef12f948614a9936cc28c"
+      "sha256": "c6c73e723e2ccc72728985cc95478ea16c789dddfb440c7e4ae23b855667f5a3"
     },
     {
       "path": "packages/error-capture/package.json",
@@ -20,8 +20,7 @@
     },
     {
       "path": "packages/error-capture/src/index.ts",
-      "sha256": "1871525b81cb15713497fd4ba2522e134416daeb00857988b8b10e03d927936b",
-      "shellBlob": "de939627866662abc6e4c37fc542a72bcc25c0dc"
+      "sha256": "3fc39e4cbb8fa7b75e29858cd5355b723f02ac702091031f18c73e5be240f60a"
     },
     {
       "path": "packages/error-capture/test/error-kit.test.ts",

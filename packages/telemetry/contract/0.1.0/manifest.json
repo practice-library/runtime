@@ -36,7 +36,7 @@
     },
     {
       "path": "packages/telemetry/dist/index.js",
-      "sha256": "b452bd51f92460fe74e83a11263585b9f7bd3e862fc7745d3b71110c84abb9d8"
+      "sha256": "9747dbe40abf6846ba3ee72ef127be7270dbc44d2c45cdecf9be03b62f5565f4"
     },
     {
       "path": "packages/telemetry/dist/schemas.d.ts",
@@ -52,7 +52,7 @@
     },
     {
       "path": "packages/telemetry/dist/sink.js",
-      "sha256": "431717efb200bf40e04b942a2b76cc02dac35703cb8f16e8e78aa3c121bb5189"
+      "sha256": "5681bd4e858637bc11a404fa9d050f439dc7d25fa3df879301a0733b3466750d"
     },
     {
       "path": "packages/telemetry/dist/sql.d.ts",
@@ -81,8 +81,7 @@
     },
     {
       "path": "packages/telemetry/src/index.ts",
-      "sha256": "5a28d27984998e87cef74eab2643beb42ce475bd4d84df9f0b2e9e02c3edc81a",
-      "shellBlob": "35581408bafa444a6a86de4cbc44f7a6c8a4290c"
+      "sha256": "400dd0f14c25f49400c2156f9f669c5ae9119960a94bf505f8893f5b5736dde5"
     },
     {
       "path": "packages/telemetry/src/schemas.ts",
@@ -91,8 +90,7 @@
     },
     {
       "path": "packages/telemetry/src/sink.ts",
-      "sha256": "10c21e85de1c21072e1a5e9006cb821cb96b364599ea5e5dc22afde6e8a0382f",
-      "shellBlob": "7f36f99b496c6055c68853ad7fdcaddc8ebcdf7c"
+      "sha256": "2cce7e15c5428c607e25753277b8d6f7d6c5a705f72e1a7ad461e82697bc9ebc"
     },
     {
       "path": "packages/telemetry/src/sql.ts",
