@@ -36,7 +36,7 @@
     },
     {
       "path": "packages/telemetry/dist/index.js",
-      "sha256": "9747dbe40abf6846ba3ee72ef127be7270dbc44d2c45cdecf9be03b62f5565f4"
+      "sha256": "7ccece541773b4f35b9abf51e76bfade0245ff614675c88c0ad8acc444e498c4"
     },
     {
       "path": "packages/telemetry/dist/schemas.d.ts",
@@ -81,7 +81,7 @@
     },
     {
       "path": "packages/telemetry/src/index.ts",
-      "sha256": "400dd0f14c25f49400c2156f9f669c5ae9119960a94bf505f8893f5b5736dde5"
+      "sha256": "b4e6d1d3d175edcb28da01e6c0f87dca19361c280dca43efff19758d88ec9bc2"
     },
     {
       "path": "packages/telemetry/src/schemas.ts",
