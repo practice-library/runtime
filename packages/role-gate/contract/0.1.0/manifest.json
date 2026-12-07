@@ -12,7 +12,7 @@
     },
     {
       "path": "packages/role-gate/package.json",
-      "sha256": "28442c4d235e68f7dacc56324a35e7976ca014d4c2873505a4d3b0b2626ac6d6"
+      "sha256": "334f65abbdba16ea3b55630f466a9eddb4bd792a820b4d9f790e17ef1547a271"
     },
     {
       "path": "packages/role-gate/src/index.ts",

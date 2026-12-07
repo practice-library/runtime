@@ -16,7 +16,7 @@
     },
     {
       "path": "packages/error-capture/package.json",
-      "sha256": "77b1ac32a86a7fa8fcd48d46e98422b8378f909a998b9ea42ae1da112b4d0793"
+      "sha256": "a6d916e608562e1610f3af1f692e54f05d2b34c59fdb644aa8b116539e2df7fa"
     },
     {
       "path": "packages/error-capture/src/index.ts",

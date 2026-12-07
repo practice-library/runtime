@@ -220,7 +220,7 @@
     },
     {
       "path": "packages/pack-spec/package.json",
-      "sha256": "75798c04f5707638d29c4b49787b75239d64d1d95a00cb9e6426006223fd62f1"
+      "sha256": "513521f5b48e21c716713081c47f31ec018c89e37910b9386af07b312c837b8f"
     },
     {
       "path": "packages/pack-spec/schema/registration.schema.json",
