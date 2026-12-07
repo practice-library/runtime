@@ -54,11 +54,11 @@ jobs:
         run: node --test "test/*.test.mjs"
 
       # The names come from the package files at run time; none is typed here.
-      # The root and every package under packages/ are published, so the count is printed first.
+      # Every package under packages/ is published, the root never, so the count is printed first.
       - name: List packages
         run: |
           count=0
-          for dir in . packages/*; do
+          for dir in packages/*; do
             echo "package: $(node -p "require('./${dir}/package.json').name")"
             count=$((count + 1))
           done
@@ -67,7 +67,7 @@ jobs:
       # A private package cannot be published: stop before any publish if one is.
       - name: Refuse private packages
         run: |
-          for dir in . packages/*; do
+          for dir in packages/*; do
             if [ "$(node -p "Boolean(require('./${dir}/package.json').private)")" = "true" ]; then
               echo "refusing: ${dir} is private" >&2
               exit 1
@@ -81,7 +81,7 @@ jobs:
 
       - name: Publish
         run: |
-          for dir in . packages/*; do
+          for dir in packages/*; do
             echo "publishing: $(node -p "require('./${dir}/package.json').name")"
             (cd "$dir" && npm publish --provenance --access public)
           done

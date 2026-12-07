@@ -1,7 +1,7 @@
 {
   "name": "@practice-library/role-gate",
   "version": "0.2.0",
-  "private": true,
+  "publishConfig": { "access": "public" },
   "type": "module",
   "description": "roleRefusal(roles, role, action): whether a role may act, read from a pack's roles.json shape. A pure function that holds no key value.",
   "exports": { ".": "./dist/index.js" },

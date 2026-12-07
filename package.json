@@ -1,5 +1,6 @@
 {
   "name": "@practice-library/runtime",
+  "version": "0.2.0",
   "private": true,
   "packageManager": "pnpm@9.0.0",
   "engines": {

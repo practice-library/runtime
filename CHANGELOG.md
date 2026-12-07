@@ -4,6 +4,8 @@ Each section is a tag; the date is the tag commit's date.
 
 ## Unreleased
 
+- Make the seven packages publish-ready: public access in each package file, a root version of 0.2.0, and the publish workflow loops over packages/* only.
+
 - Rename the workspace root to `@practice-library/runtime` and move all seven packages to the `@practice-library` scope.
 
 - @easyly/error-capture 0.2.0: exports built JavaScript and type files from `dist`, not the source.

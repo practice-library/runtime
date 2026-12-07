@@ -1,7 +1,7 @@
 {
   "name": "@practice-library/send-attempts",
   "version": "0.2.0",
-  "private": true,
+  "publishConfig": { "access": "public" },
   "type": "module",
   "description": "The send-attempt store's binding: recordOutbound makes one RPC call and back and holds no rule.",
   "exports": { ".": "./dist/index.js" },
