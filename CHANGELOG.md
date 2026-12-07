@@ -9,8 +9,8 @@ Each section is a tag; the date is the tag commit's date.
 - Rename the workspace root to `@practice-library/runtime` and move all seven packages to the `@practice-library` scope.
 
 - @practice-library/error-capture 0.2.0: exports built JavaScript and type files from `dist`, not the source.
-- @practice-library/lane-registry 0.2.0: exports built JavaScript and type files from `dist`, and the command `easyly-lane-registrations` runs `dist/bin.js` under Node.
-- @practice-library/pack-spec 0.2.0: exports built JavaScript and type files from `dist`, and the command `easyly-pack` runs `dist/bin.js` under Node.
+- @practice-library/lane-registry 0.2.0: exports built JavaScript and type files from `dist`, and the command `practice-lane-registrations` runs `dist/bin.js` under Node.
+- @practice-library/pack-spec 0.2.0: exports built JavaScript and type files from `dist`, and the command `practice-pack` runs `dist/bin.js` under Node.
 - @practice-library/redaction 0.2.0: exports built JavaScript and type files from `dist`, and ships `redaction-set.json` beside it.
 - @practice-library/role-gate 0.2.0: exports built JavaScript and type files from `dist`, not the source.
 - @practice-library/send-attempts 0.2.0: exports built JavaScript and type files from `dist`, not the source.

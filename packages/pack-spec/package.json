@@ -9,7 +9,7 @@
   },
   "types": "./dist/index.d.ts",
   "bin": {
-    "easyly-pack": "./dist/bin.js"
+    "practice-pack": "./dist/bin.js"
   },
   "files": ["dist", "schema", "contract"],
   "scripts": {

@@ -1,6 +1,6 @@
 # @practice-library/runtime
 
-Easyly's run-time libraries, published to npm under the `@practice-library` scope:
+The run-time libraries, published to npm under the `@practice-library` scope:
 
 - `@practice-library/error-capture`: uncaught server errors recorded where an operator can see them (the fingerprint, the never-throws capture, the recorder probe).
 - `@practice-library/telemetry`: Worker telemetry written to Analytics Engine from one declared schema per dataset.
@@ -32,13 +32,13 @@ const config = composeLaneConfig(registrations, settings);
 const row = rowForOrder(config, 1);
 ```
 
-The command `easyly-lane-registrations` writes or checks the generated file.
+The command `practice-lane-registrations` writes or checks the generated file.
 
 ### @practice-library/pack-spec
 
 ```sh
-npx easyly-pack validate <package dir>
-npx easyly-pack gen --check <package dir>
+npx practice-pack validate <package dir>
+npx practice-pack gen --check <package dir>
 ```
 
 The package also exports the checks and helpers (`sortKeys`, `formatFault`) from `dist/index.js`. The command runs the built `dist/bin.js` under Node.

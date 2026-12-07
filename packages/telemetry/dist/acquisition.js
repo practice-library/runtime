@@ -63,7 +63,7 @@ export function clientKindOf(userAgent) {
  * LINK-PREVIEW FETCHERS ARE BOTS, and this is the group that is easiest to get
  * wrong — the first draft of this function classified them as people.
  *
- * `facebookexternalhit`, `WhatsApp/2.x`, Slackbot, Twitterbot and the rest
+ * `facebookexternalhit`, Slackbot, Twitterbot and the rest
  * fetch a page to render a card, not because somebody is reading it. They are
  * TRIGGERED by a human sharing a link, which is what makes counting them as
  * humans so tempting and so wrong: one share can produce several fetches and
@@ -79,10 +79,10 @@ const CRAWLER = /bot|crawl|spider|slurp|headless|preview|monitor|curl|wget|pytho
  * All three acquisition dimensions from one request, DERIVED ONCE.
  *
  * A single function rather than three call sites reading three headers, because
- * a host app records a request from six places and a seventh that forgot one of
+ * a host service records a request from six places and a seventh that forgot one of
  * them would not fail anything — it would quietly write `null` and read as
  * "direct traffic from an unknown country", which is a wrong answer rather than
- * a missing one. `requestRecorder` in the host app binds this once per request so
+ * a missing one. `requestRecorder` in the host service binds this once per request so
  * a new call site cannot omit it at all.
  */
 export function acquisitionOf(req, selfHost) {
@@ -103,7 +103,7 @@ export function acquisitionOf(req, selfHost) {
  * source wins wherever it exists and the header is only a fallback for the
  * places it does not.
  *
- * `XX` (unknown) and `T1` (Tor) are Cloudflare's own non-answers, and they are
+ * `XX` (unknown) and `T1` (Tor) are the edge's own non-answers, and they are
  * normalised to null rather than stored: a country column where the most common
  * value is the string "XX" invites somebody to plot it as a country.
  */

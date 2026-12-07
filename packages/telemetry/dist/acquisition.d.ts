@@ -46,7 +46,7 @@ export interface AcquisitionSource {
         get(name: string): string | null;
     };
     /**
-     * Cloudflare's per-request geo. Absent off Workers, and off Cloudflare.
+     * The edge's per-request geo. Absent off Workers, and off the edge.
      *
      * TYPED AS `unknown` ON PURPOSE, and narrowed in `countryOf`. The Workers
      * type for `Request.cf` is a UNION — `IncomingRequestCfProperties`, which
@@ -65,10 +65,10 @@ export interface AcquisitionSource {
  * All three acquisition dimensions from one request, DERIVED ONCE.
  *
  * A single function rather than three call sites reading three headers, because
- * a host app records a request from six places and a seventh that forgot one of
+ * a host service records a request from six places and a seventh that forgot one of
  * them would not fail anything — it would quietly write `null` and read as
  * "direct traffic from an unknown country", which is a wrong answer rather than
- * a missing one. `requestRecorder` in the host app binds this once per request so
+ * a missing one. `requestRecorder` in the host service binds this once per request so
  * a new call site cannot omit it at all.
  */
 export declare function acquisitionOf(req: AcquisitionSource, selfHost: string): Acquisition;
@@ -83,7 +83,7 @@ export declare function acquisitionOf(req: AcquisitionSource, selfHost: string):
  * source wins wherever it exists and the header is only a fallback for the
  * places it does not.
  *
- * `XX` (unknown) and `T1` (Tor) are Cloudflare's own non-answers, and they are
+ * `XX` (unknown) and `T1` (Tor) are the edge's own non-answers, and they are
  * normalised to null rather than stored: a country column where the most common
  * value is the string "XX" invites somebody to plot it as a country.
  */

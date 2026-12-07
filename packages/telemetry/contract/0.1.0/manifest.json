@@ -8,11 +8,11 @@
     },
     {
       "path": "packages/telemetry/dist/acquisition.d.ts",
-      "sha256": "856cc77d42103e25a36ed63dbb1727f56e0cfd64242f850906c3a22e1e696e1d"
+      "sha256": "8fd54ce9225a38dd7aaccd59e9f3e6d2f83b5a40a25e18f28f7f3def80b40e29"
     },
     {
       "path": "packages/telemetry/dist/acquisition.js",
-      "sha256": "6d8090ff31d952092c29f1501eb2469b440729fb22fef3bf5a8f427991a24a55"
+      "sha256": "de7aac467602038253319e8a373d08776ad69eb1f16e0b2b58a4115bc9b24935"
     },
     {
       "path": "packages/telemetry/dist/dataset.d.ts",
@@ -68,7 +68,7 @@
     },
     {
       "path": "packages/telemetry/src/acquisition.ts",
-      "sha256": "9b53a4011e8962b4e9b7707274c9270e393043a295490f092760ea7282b02262"
+      "sha256": "ac00c7aef89845615cc25e3f3e638303634a660ee417942e77dab68d49f96f8c"
     },
     {
       "path": "packages/telemetry/src/dataset.ts",

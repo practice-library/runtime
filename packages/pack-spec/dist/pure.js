@@ -1,6 +1,6 @@
 // The part of the library that touches no file: the names of the generated files, the shape of a fault and its line,
 // and the key sorting the generated files are written with. This is the package's entry point (`exports`); the checks and
-// the generator that read and write files are reached through the command `easyly-pack`.
+// the generator that read and write files are reached through the command `practice-pack`.
 export const GENERATED = "generated";
 export const BUNDLE_FILE = `${GENERATED}/bundle.json`;
 export const PROVENANCE_FILE = `${GENERATED}/generated.json`;

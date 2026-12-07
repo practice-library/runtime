@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Guidance for an agent or a person working in @practice-library/runtime: Easyly's run-time libraries, the packages under `packages/`, published to npm under the `@practice-library` scope.
+Guidance for an agent or a person working in @practice-library/runtime: the run-time libraries, the packages under `packages/`, published to npm under the `@practice-library` scope.
 
 ## Layout
 

@@ -1,5 +1,5 @@
-// The command `easyly-lane-registrations`: composes the registration files and the settings file into the generated
-// file, or with --check compares it. Usage: easyly-lane-registrations [--check] --settings <file> --out <file> <registration>...
+// The command `practice-lane-registrations`: composes the registration files and the settings file into the generated
+// file, or with --check compares it. Usage: practice-lane-registrations [--check] --settings <file> --out <file> <registration>...
 import { readFileSync, writeFileSync } from "node:fs";
 import { composeLaneConfig } from "./index.js";
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
@@ -36,7 +36,7 @@ export function runCli(args, io) {
             sources.push(a);
     }
     if (!settings || !out || sources.length === 0) {
-        io.err("usage: easyly-lane-registrations [--check] --settings <file> --out <file> <registration>...");
+        io.err("usage: practice-lane-registrations [--check] --settings <file> --out <file> <registration>...");
         return 2;
     }
     let text;

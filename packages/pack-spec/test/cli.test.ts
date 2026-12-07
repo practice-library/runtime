@@ -17,7 +17,7 @@ const edit = (path: string, change: (j: any) => void) => {
   writeFileSync(path, `${JSON.stringify(j, null, 2)}\n`);
 };
 
-describe("easyly-pack validate", () => {
+describe("practice-pack validate", () => {
   it("accepts a clean package, with and without the optional parts", () => {
     expect(run(["validate", makePackage()]).code).toBe(0);
     expect(run(["validate", makePackage({})]).code).toBe(0);
@@ -96,7 +96,7 @@ describe("easyly-pack validate", () => {
   });
 });
 
-describe("easyly-pack gen", () => {
+describe("practice-pack gen", () => {
   it("writes the bundle and the provenance, and --check finds them current", () => {
     const dir = makePackage();
     expect(run(["gen", dir]).code).toBe(0);

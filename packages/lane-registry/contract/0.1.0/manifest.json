@@ -20,7 +20,7 @@
     },
     {
       "path": "packages/lane-registry/dist/cli.js",
-      "sha256": "5b1fdb148758141b5b6ae0f6936214110ebac88eef8e63bf8f229541b4a00f99"
+      "sha256": "9b31c4a18e26f08836ae2e6e306b1d3a0b9fc1ae55856edccc7f0d4c50fb6129"
     },
     {
       "path": "packages/lane-registry/dist/index.d.ts",
@@ -32,7 +32,7 @@
     },
     {
       "path": "packages/lane-registry/package.json",
-      "sha256": "fd9d9b343b155cdb3906f65f7f51ddf0dd564e6f1c5bc64e9c2796270a71fd70"
+      "sha256": "7302bb651d06b2318619f15415300ac55b69964e69199362447f6bd1029374b8"
     },
     {
       "path": "packages/lane-registry/src/bin.ts",
@@ -40,7 +40,7 @@
     },
     {
       "path": "packages/lane-registry/src/cli.ts",
-      "sha256": "82973d500f8146f0173fa57f68cb7c76fb10eae593fed6292eaef727bd5e4f06"
+      "sha256": "235bf13371cabce614d73f9eb404ddf1029f77e0aaa25cfd84195dfa07299215"
     },
     {
       "path": "packages/lane-registry/src/index.ts",
@@ -48,7 +48,7 @@
     },
     {
       "path": "packages/lane-registry/test/cli.test.ts",
-      "sha256": "c8fbc60e0163410b4f4d1db3a34f51f6e7a88f4c1147bfb36289e2b6c2bc9f93"
+      "sha256": "f649830b40f395878f39786802602d96867141047431ac9bb492f54e0d28e7c7"
     },
     {
       "path": "packages/lane-registry/test/compose.test.ts",
