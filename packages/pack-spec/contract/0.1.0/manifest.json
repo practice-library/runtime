@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "files": [
     {
+      "path": "packages/pack-spec/LICENSE",
+      "sha256": "f1941512a2b8cfbe913d7f0295c5e673bc1fb42a4a4903dcbefb70c16657ed9d"
+    },
+    {
       "path": "packages/pack-spec/cases/registration/$ref-fail.json",
       "sha256": "154e8b50fc90a48c818310f462b4dc24dd770385c89493d973942b9024ad9dcf"
     },
@@ -220,7 +224,7 @@
     },
     {
       "path": "packages/pack-spec/package.json",
-      "sha256": "513521f5b48e21c716713081c47f31ec018c89e37910b9386af07b312c837b8f"
+      "sha256": "a8e7160171d4afeaaf6c0a4267f034fc6e1102de9f6fb04df7ee138c39a67236"
     },
     {
       "path": "packages/pack-spec/schema/registration.schema.json",

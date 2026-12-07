@@ -21,7 +21,9 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ThePandoraBox/easyly-runtime",
+    "url": "git+https://github.com/practice-library/runtime.git",
     "directory": "packages/send-attempts"
-  }
+  },
+  "homepage": "https://github.com/practice-library/runtime/tree/main/packages/send-attempts#readme",
+  "bugs": { "url": "https://github.com/practice-library/runtime/issues" }
 }

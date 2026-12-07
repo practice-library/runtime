@@ -1,10 +1,10 @@
 # AGENTS.md
 
-Guidance for an agent or a person working in easyly-runtime: Easyly's run-time libraries, the packages under `packages/`, installed by commit pin.
+Guidance for an agent or a person working in @practice-library/runtime: Easyly's run-time libraries, the packages under `packages/`, published to npm under the `@practice-library` scope.
 
 ## Layout
 
-- `packages/<name>/src/index.ts` is the package's public surface; `packages/<name>/contract/<version>/manifest.json` is its contract.
+- `packages/<name>/dist/index.js` is the package's public surface, built by `pnpm -r run build`; `packages/<name>/contract/<version>/manifest.json` is its contract.
 - `test/` holds the contract gate (`contract-gate.test.mjs`) and nothing else.
 - `scripts/check.mjs` is the coverage floor check; `coverage-baseline.json` holds each package's floor.
 - `.github/workflows/pr.yml` is the pull-request check. The commands below are the ones it runs.

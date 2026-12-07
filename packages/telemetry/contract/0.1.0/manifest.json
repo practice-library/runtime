@@ -1,11 +1,19 @@
 {
   "package": "@practice-library/telemetry",
   "version": "0.1.0",
-  "sourceRepository": "ThePandoraBox/easyly-shell",
-  "sourceCommit": "f19edcce4c4e155078a0683ff21b55180c97da9c",
-  "plan": "~/orca/w/decisions/cto-library-extraction-plan-2026-11-21-v4.md",
-  "planSha256": "f5534e8657b31c43d1db1ed195cc51c00858beddd5900ed2c984d37913973a2a",
   "files": [
+    {
+      "path": "packages/telemetry/LICENSE",
+      "sha256": "f1941512a2b8cfbe913d7f0295c5e673bc1fb42a4a4903dcbefb70c16657ed9d"
+    },
+    {
+      "path": "packages/telemetry/dist/acquisition.d.ts",
+      "sha256": "856cc77d42103e25a36ed63dbb1727f56e0cfd64242f850906c3a22e1e696e1d"
+    },
+    {
+      "path": "packages/telemetry/dist/acquisition.js",
+      "sha256": "6d8090ff31d952092c29f1501eb2469b440729fb22fef3bf5a8f427991a24a55"
+    },
     {
       "path": "packages/telemetry/dist/dataset.d.ts",
       "sha256": "b2967ff47046ac7215970b1e13ff2a063cfb63a8c638b593a5bf10b8dac94998"
@@ -16,11 +24,11 @@
     },
     {
       "path": "packages/telemetry/dist/events.d.ts",
-      "sha256": "3b0294a3ee8bdc89fb59ae317d33d1cb0de5874f53574ded47adad4d22bac4fe"
+      "sha256": "ba10821cafc9b6a6358903792a7b84da704720a31b27be92464dff63e64f3381"
     },
     {
       "path": "packages/telemetry/dist/events.js",
-      "sha256": "aae7ded4e31c4c0052f97fba8f4ede47fe125067d04823e25396eb13a4c43bcf"
+      "sha256": "aebb74ba39774bed3c150b80ebeb25732472bb49751f380892c2b7faa575985d"
     },
     {
       "path": "packages/telemetry/dist/index.d.ts",
@@ -56,7 +64,11 @@
     },
     {
       "path": "packages/telemetry/package.json",
-      "sha256": "a056f4c987237e419b7224d64ac09b014d5afee9dcd3fa85bf03d49cb284226d"
+      "sha256": "fab0636f4e180b9554b8fc262fe56a596d0560a5c791598b2292d62af98d5196"
+    },
+    {
+      "path": "packages/telemetry/src/acquisition.ts",
+      "sha256": "9b53a4011e8962b4e9b7707274c9270e393043a295490f092760ea7282b02262"
     },
     {
       "path": "packages/telemetry/src/dataset.ts",
@@ -65,8 +77,7 @@
     },
     {
       "path": "packages/telemetry/src/events.ts",
-      "sha256": "2ac224ac9110a03f63584a400d37b016ca2fa85d66ee493ce1a5699129ca02b4",
-      "shellBlob": "7272ed64d7a6d5339c08baad15c7ae8122932b0b"
+      "sha256": "cdbdd302470d2b66113c2bb4c0261853666cc548fe92cef6c7395c100a3e46ae"
     },
     {
       "path": "packages/telemetry/src/index.ts",

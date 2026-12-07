@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "files": [
     {
+      "path": "packages/redaction/LICENSE",
+      "sha256": "f1941512a2b8cfbe913d7f0295c5e673bc1fb42a4a4903dcbefb70c16657ed9d"
+    },
+    {
       "path": "packages/redaction/dist/index.d.ts",
       "sha256": "e749799f817a59ff4e7892a28e9cc9aec8db5a780d442365d1119edac8521293"
     },
@@ -12,7 +16,7 @@
     },
     {
       "path": "packages/redaction/package.json",
-      "sha256": "ede0b34892ab6789874f707af98f971a599d9d736d53ae21da732186c8debeb6"
+      "sha256": "43cdebef18f858a82bf727b254780dc07821837a59e1a23f1443fcbad9780596"
     },
     {
       "path": "packages/redaction/redaction-set.json",

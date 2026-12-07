@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "files": [
     {
+      "path": "packages/lane-registry/LICENSE",
+      "sha256": "f1941512a2b8cfbe913d7f0295c5e673bc1fb42a4a4903dcbefb70c16657ed9d"
+    },
+    {
       "path": "packages/lane-registry/dist/bin.d.ts",
       "sha256": "43e818adf60173644896298637f47b01d5819b17eda46eaa32d0c7d64724d012"
     },
@@ -28,7 +32,7 @@
     },
     {
       "path": "packages/lane-registry/package.json",
-      "sha256": "9c67307648aa3ef729075ee46bfd9b7570f350d980b33a902891f5b551a456ff"
+      "sha256": "fd9d9b343b155cdb3906f65f7f51ddf0dd564e6f1c5bc64e9c2796270a71fd70"
     },
     {
       "path": "packages/lane-registry/src/bin.ts",

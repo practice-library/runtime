@@ -1,6 +1,6 @@
-# easyly-runtime
+# @practice-library/runtime
 
-Easyly's run-time libraries, installed by commit pin:
+Easyly's run-time libraries, published to npm under the `@practice-library` scope:
 
 - `@practice-library/error-capture`: uncaught server errors recorded where an operator can see them (the fingerprint, the never-throws capture, the recorder probe).
 - `@practice-library/telemetry`: Worker telemetry written to Analytics Engine from one declared schema per dataset.
@@ -11,7 +11,7 @@ Easyly's run-time libraries, installed by commit pin:
 
 ## Packages
 
-Each package is installed by name and reads from its `src/index.ts`. Each carries its contract under `contract/<version>/`; `test/` holds the contract gate that `pr.yml` runs on every pull request. `AGENTS.md` lists the build, test and gate commands; `CHANGELOG.md` the tagged releases.
+Each package is installed by name and loads its built `dist/index.js`. Each carries its contract under `contract/<version>/`; `test/` holds the contract gate that `pr.yml` runs on every pull request. `AGENTS.md` lists the build, test and gate commands; `CHANGELOG.md` the tagged releases.
 
 ### @practice-library/error-capture
 
@@ -41,7 +41,7 @@ npx easyly-pack validate <package dir>
 npx easyly-pack gen --check <package dir>
 ```
 
-The package also exports the checks and helpers (`sortKeys`, `formatFault`) from `src/index.ts`. The command runs TypeScript source through `tsx`, which the installing package provides.
+The package also exports the checks and helpers (`sortKeys`, `formatFault`) from `dist/index.js`. The command runs the built `dist/bin.js` under Node.
 
 ### @practice-library/role-gate
 
