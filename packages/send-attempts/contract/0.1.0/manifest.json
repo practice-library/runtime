@@ -12,7 +12,7 @@
     },
     {
       "path": "packages/send-attempts/package.json",
-      "sha256": "c01756330933e0eca73d4ec65a26c6e9f0293d1d9b70a0e5897b8a767157929e"
+      "sha256": "a67371b416cc868589edbab3929e4e2c3b3f3962d9d86d3389e001a4010ecece"
     },
     {
       "path": "packages/send-attempts/src/index.ts",

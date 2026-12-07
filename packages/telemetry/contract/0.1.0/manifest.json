@@ -56,7 +56,7 @@
     },
     {
       "path": "packages/telemetry/package.json",
-      "sha256": "582de4c3b995a99c145f94b607326648dcfdbfd230bed143ecf8dd99fea824cd"
+      "sha256": "a056f4c987237e419b7224d64ac09b014d5afee9dcd3fa85bf03d49cb284226d"
     },
     {
       "path": "packages/telemetry/src/dataset.ts",
