@@ -98,13 +98,17 @@
       "shellBlob": "1cfab8ecf367fee4bf0cd54897041e1146bf842a"
     },
     {
+      "path": "packages/telemetry/test/acquisition.test.ts",
+      "sha256": "635a77c26c9b1e06fa2be8c10aeb15643932ab77079320b641ce2311f943c000"
+    },
+    {
       "path": "packages/telemetry/test/dataset.test.ts",
       "sha256": "e2ccb01a56ea426b15487b7fb192ec2044d133b3a9bca711d573bcf302feed3b",
       "shellBlob": "fa5a4becf310d034fd9107a053c072b063d2a0f4"
     },
     {
       "path": "packages/telemetry/test/events.test.ts",
-      "sha256": "90d0e1a732e7683db1e8b01bd1924868981458f82a0b0aeb7c6e0aed0a1f3d2e"
+      "sha256": "494ae3bc494566e5af7c01b58fdaac665f0f1fc3c66c3a2d89c78323001f6002"
     },
     {
       "path": "packages/telemetry/test/sink.test.ts",
