@@ -19,7 +19,7 @@ const KEYS_NEW = ['package', 'version', 'files', 'exports'];
 const VERSION = '0.1.0';
 const MANIFEST_OF = (name) => `packages/${name}/contract/${VERSION}/manifest.json`;
 
-// A file the runtime added or changed from the shell's copy: its dist, its LICENSE, its tsconfig.build.json, its renamed package.json, the two telemetry sources split from one file (src/events.ts, src/acquisition.ts), and the four files whose header or code changed here (telemetry src/index.ts, src/sink.ts and test/events.test.ts; error-capture src/index.ts). These files are held to their sha256 alone.
+// The runtime pins these files by SHA-256 alone: package dist files, LICENSE, tsconfig.build.json and package.json; telemetry's events, acquisition, index and sink sources and its events and acquisition tests; and error-capture's index source.
 const ADDED = /^packages\/[a-z-]+\/(dist\/|LICENSE$|tsconfig\.build\.json$|package\.json$)|^packages\/telemetry\/src\/(events|acquisition|index|sink)\.ts$|^packages\/error-capture\/src\/index\.ts$|^packages\/telemetry\/test\/events\.test\.ts$|^packages\/telemetry\/test\/acquisition\.test\.ts$/;
 
 const read = (p) => readFileSync(join(ROOT, p));

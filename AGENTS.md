@@ -24,10 +24,10 @@ The shared vitest settings are in `vitest.shared.mjs` at the root; each package'
 
 ## Rules
 
-- Every file of a package is listed in its manifest with a `sha256`. After you change a package file, regenerate that file's `sha256` line in the manifest and nothing else in it. `error-capture` and `telemetry` also carry a `shellBlob` per file (the `git hash-object` of the file); the other four packages carry none and the gate refuses one.
+- List every tracked package file except its contract manifest in the manifest and update the SHA-256 for each changed file. The contract gate determines which entries also require a shellBlob.
 - The gate also refuses a symlink, an ignore file of a package's own, and a manifest key it does not know. Read its failure message before editing it.
 - Do not move the `packageManager` pin without agreement.
-- A package's `files` list names what is published: `src`, `contract`, and for `pack-spec` also `schema`, which it reads at run time.
+- The files field in each package.json lists what ships, including dist and the contract. Pack-spec also ships its schema files.
 - Add no runtime dependency to a package without agreement. Write no secret, address or port in a file; read it from where it lives.
 - Comments in `src` name no app that uses the package; say what the code does and why.
 
