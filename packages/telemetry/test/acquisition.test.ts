@@ -8,7 +8,7 @@ import { clientKindOf, acquisitionOf } from "../src/events";
 
 describe("clientKindOf with a caller-supplied crawler test", () => {
   it.each([
-    ["Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15", "human"],
+    ["Mozilla/5.0 (X11; Linux x86_64) Firefox/121.0", "human"],
     ["Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0", "human"],
     ["Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)", "bot"],
     // LINK-PREVIEW FETCHERS ARE BOTS. The first draft of the classifier called
@@ -17,7 +17,7 @@ describe("clientKindOf with a caller-supplied crawler test", () => {
     // several fetches and no visit — and 's Open Graph tag is precisely
     // what summons them, so counting them would have shown a visitor jump
     // caused entirely by our own change.
-    ["WhatsApp/2.23 A", "bot"],
+    ["Fetcher-Alpha/2.23 A", "bot"],
     ["facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)", "bot"],
     ["Slackbot-LinkExpanding 1.0", "bot"],
     ["Twitterbot/1.0", "bot"],

@@ -10,7 +10,7 @@ Each section is a tag; the date is the tag commit's date.
 
 - @practice-library/telemetry: `clientKindOf` and `acquisitionOf` take an optional `isCrawler` test and carry no crawler list. With no test, a present user-agent is counted as `human` (before, a built-in list marked some as `bot`); an absent user-agent is still `bot`. A caller that wants the crawler kind passes its own test.
 
-- Rename two commands: `easyly-lane-registrations` is now `practice-lane-registrations` (@practice-library/lane-registry) and `easyly-pack` is now `practice-pack` (@practice-library/pack-spec).
+- Two commands were renamed, to `practice-lane-registrations` (@practice-library/lane-registry) and `practice-pack` (@practice-library/pack-spec).
 
 - @practice-library/error-capture 0.2.0: exports built JavaScript and type files from `dist`, not the source.
 - @practice-library/lane-registry 0.2.0: exports built JavaScript and type files from `dist`, and the command `practice-lane-registrations` runs `dist/bin.js` under Node.

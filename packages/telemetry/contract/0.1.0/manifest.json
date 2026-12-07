@@ -99,7 +99,7 @@
     },
     {
       "path": "packages/telemetry/test/acquisition.test.ts",
-      "sha256": "635a77c26c9b1e06fa2be8c10aeb15643932ab77079320b641ce2311f943c000"
+      "sha256": "689ada901cbc817d2e1fa0cdc475f221b7f213bb71d9c30494009154f06d0171"
     },
     {
       "path": "packages/telemetry/test/dataset.test.ts",
