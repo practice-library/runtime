@@ -1,0 +1,87 @@
+name: publish
+
+# Manual npm publish with trusted publishing (OIDC) and provenance.
+# No secret and no token: npm exchanges the run's OIDC identity for publish rights.
+# The package name is read from package.json at run time; it is written nowhere here.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    name: test and publish
+    runs-on: ubuntu-latest
+    # E16 source: the job time limit is a plain workflow setting, chosen for this job, not read from any file
+    timeout-minutes: 20
+    steps:
+      # E16 source: actions are pinned by full commit id, release commit of the named tag
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      # The pnpm version is the one package.json pins; corepack reads it.
+      - run: corepack enable
+
+      # The registry value is read from the runner's npm default, so no address is typed here.
+      - name: Read registry
+        id: registry
+        run: echo "url=$(npm config get registry)" >> "$GITHUB_OUTPUT"
+
+      # E16 source: actions are pinned by full commit id, release commit of the named tag
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          # E16 source: Node major for the build, chosen for this job; setup-node installs it
+          node-version: 22
+          cache: pnpm
+          registry-url: ${{ steps.registry.outputs.url }}
+
+      - name: Install
+        run: pnpm install --frozen-lockfile --ignore-scripts
+      - name: Install scripts (pnpm rebuild -r, every workspace package)
+        run: pnpm rebuild -r
+      - name: Build
+        run: pnpm -r run build
+
+      # The repo's own test script, as pr.yml runs it.
+      - name: Package tests with coverage
+        run: pnpm -r run test:coverage
+      - name: Coverage floor
+        run: node scripts/check.mjs coverage-baseline.json
+      - name: Contract gate
+        run: node --test "test/*.test.mjs"
+
+      # The names come from the package files at run time; none is typed here.
+      # The root and every package under packages/ are published, so the count is printed first.
+      - name: List packages
+        run: |
+          count=0
+          for dir in . packages/*; do
+            echo "package: $(node -p "require('./${dir}/package.json').name")"
+            count=$((count + 1))
+          done
+          echo "packages to publish: ${count}"
+
+      # A private package cannot be published: stop before any publish if one is.
+      - name: Refuse private packages
+        run: |
+          for dir in . packages/*; do
+            if [ "$(node -p "Boolean(require('./${dir}/package.json').private)")" = "true" ]; then
+              echo "refusing: ${dir} is private" >&2
+              exit 1
+            fi
+          done
+
+      # Trusted publishing (OIDC) needs npm 11.5.1 or newer; the runner's Node 22 bundles npm 10.9.x.
+      # E16 source: npm 11.5.1 is the first release with OIDC trusted publishing; one exact version, not a range
+      - name: Install npm for trusted publishing
+        run: npm install --global npm@11.5.1
+
+      - name: Publish
+        run: |
+          for dir in . packages/*; do
+            echo "publishing: $(node -p "require('./${dir}/package.json').name")"
+            (cd "$dir" && npm publish --provenance --access public)
+          done
