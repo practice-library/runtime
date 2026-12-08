@@ -9,7 +9,7 @@
   },
   "types": "./dist/index.d.ts",
   "bin": {
-    "easyly-pack": "./dist/bin.js"
+    "practice-pack": "./dist/bin.js"
   },
   "files": ["dist", "schema", "contract"],
   "scripts": {
@@ -32,7 +32,9 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ThePandoraBox/easyly-runtime",
+    "url": "git+https://github.com/practice-library/runtime.git",
     "directory": "packages/pack-spec"
-  }
+  },
+  "homepage": "https://github.com/practice-library/runtime/tree/main/packages/pack-spec#readme",
+  "bugs": { "url": "https://github.com/practice-library/runtime/issues" }
 }

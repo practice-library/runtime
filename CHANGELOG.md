@@ -8,13 +8,17 @@ Each section is a tag; the date is the tag commit's date.
 
 - Rename the workspace root to `@practice-library/runtime` and move all seven packages to the `@practice-library` scope.
 
-- @easyly/error-capture 0.2.0: exports built JavaScript and type files from `dist`, not the source.
-- @easyly/lane-registry 0.2.0: exports built JavaScript and type files from `dist`, and the command `easyly-lane-registrations` runs `dist/bin.js` under Node.
-- @easyly/pack-spec 0.2.0: exports built JavaScript and type files from `dist`, and the command `easyly-pack` runs `dist/bin.js` under Node.
-- @easyly/redaction 0.2.0: exports built JavaScript and type files from `dist`, and ships `redaction-set.json` beside it.
-- @easyly/role-gate 0.2.0: exports built JavaScript and type files from `dist`, not the source.
-- @easyly/send-attempts 0.2.0: exports built JavaScript and type files from `dist`, not the source.
-- @easyly/telemetry 0.2.0: exports built JavaScript and type files from `dist`, not the source.
+- @practice-library/telemetry: `clientKindOf` and `acquisitionOf` take an optional `isCrawler` test and carry no crawler list. With no test, a present user-agent is counted as `human` (before, a built-in list marked some as `bot`); an absent user-agent is still `bot`. A caller that wants the crawler kind passes its own test.
+
+- Two commands were renamed, to `practice-lane-registrations` (@practice-library/lane-registry) and `practice-pack` (@practice-library/pack-spec).
+
+- @practice-library/error-capture 0.2.0: exports built JavaScript and type files from `dist`, not the source.
+- @practice-library/lane-registry 0.2.0: exports built JavaScript and type files from `dist`, and the command `practice-lane-registrations` runs `dist/bin.js` under Node.
+- @practice-library/pack-spec 0.2.0: exports built JavaScript and type files from `dist`, and the command `practice-pack` runs `dist/bin.js` under Node.
+- @practice-library/redaction 0.2.0: exports built JavaScript and type files from `dist`, and ships `redaction-set.json` beside it.
+- @practice-library/role-gate 0.2.0: exports built JavaScript and type files from `dist`, not the source.
+- @practice-library/send-attempts 0.2.0: exports built JavaScript and type files from `dist`, not the source.
+- @practice-library/telemetry 0.2.0: exports built JavaScript and type files from `dist`, not the source.
 
 ## v0.5.1 (2026-11-30)
 
@@ -22,20 +26,20 @@ Each section is a tag; the date is the tag commit's date.
 
 ## v0.5.0 (2026-11-29)
 
-- `@easyly/pack-spec` 0.1.0: the pack spec's two JSON Schemas, the checks that read a pack's data parts against them, and the generator of the bundle and provenance (PR 8).
+- `@practice-library/pack-spec` 0.1.0: the pack spec's two JSON Schemas, the checks that read a pack's data parts against them, and the generator of the bundle and provenance (PR 8).
 
 ## v0.4.0 (2026-11-29)
 
-- `@easyly/role-gate`: `roleRefusal`, whether a role may act (PR 10).
+- `@practice-library/role-gate`: `roleRefusal`, whether a role may act (PR 10).
 
 ## v0.3.0 (2026-11-29)
 
-- `@easyly/send-attempts` 0.1.0: the TypeScript half of the send-attempt store, `recordOutbound` (PR 3).
+- `@practice-library/send-attempts` 0.1.0: the TypeScript half of the send-attempt store, `recordOutbound` (PR 3).
 
 ## v0.2.0 (2026-11-26)
 
-- `@easyly/lane-registry`: the lane registry's logic as a library, `join` as four fields, its manifest and gate rule (PR 2).
+- `@practice-library/lane-registry`: the lane registry's logic as a library, `join` as four fields, its manifest and gate rule (PR 2).
 
 ## v0.1.0 (2026-11-22)
 
-- First tag: `@easyly/error-capture` and `@easyly/telemetry` arrive from the shell with their contracts, the contract gate and the library window (PR 1).
+- First tag: `@practice-library/error-capture` and `@practice-library/telemetry` arrive from the shell with their contracts, the contract gate and the library window (PR 1).

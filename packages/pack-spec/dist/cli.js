@@ -1,11 +1,11 @@
-// The command `easyly-pack`:
-//   easyly-pack validate <package dir>      0 every present part is valid; 1 a part is invalid or the required part is missing
-//   easyly-pack gen [--check] <package dir> validates first; writes generated/bundle.json and generated/generated.json, or with
+// The command `practice-pack`:
+//   practice-pack validate <package dir>      0 every present part is valid; 1 a part is invalid or the required part is missing
+//   practice-pack gen [--check] <package dir> validates first; writes generated/bundle.json and generated/generated.json, or with
 //                                           --check writes nothing and exits 0 when both equal what gen would write
 // Exit 2 on bad usage.
 import { formatFault } from "./pure.js";
 import { generate, readParts, stale, write } from "./spec.js";
-const USAGE = "usage: easyly-pack validate <package dir> | easyly-pack gen [--check] <package dir>";
+const USAGE = "usage: practice-pack validate <package dir> | practice-pack gen [--check] <package dir>";
 /** Runs the command; returns the exit code: 0 done or current, 1 a fault or a stale file, 2 bad usage. */
 export function runCli(args, io) {
     const [command, ...rest] = args;

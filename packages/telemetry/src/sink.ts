@@ -20,7 +20,7 @@
 //    rest, again silently, so the sink counts its own writes and reports the
 //    overflow instead.
 //
-// The sink NEVER THROWS, for the same reason `@easyly/error-capture` never
+// The sink NEVER THROWS, for the same reason `@practice-library/error-capture` never
 // does: a failure to record a fact must not become the failure it was
 // recording.
 

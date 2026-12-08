@@ -6,7 +6,7 @@
   "description": "The lane registry's logic, written once for every pack: the registrations and the host's settings composed into one configuration, the optional join parsed, the row offered at a menu number, the registered-row grant test, and the command that writes or checks the generated file.",
   "exports": { ".": "./dist/index.js" },
   "types": "./dist/index.d.ts",
-  "bin": { "easyly-lane-registrations": "./dist/bin.js" },
+  "bin": { "practice-lane-registrations": "./dist/bin.js" },
   "files": ["dist", "contract"],
   "scripts": {
     "build": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.build.json",
@@ -23,7 +23,9 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ThePandoraBox/easyly-runtime",
+    "url": "git+https://github.com/practice-library/runtime.git",
     "directory": "packages/lane-registry"
-  }
+  },
+  "homepage": "https://github.com/practice-library/runtime/tree/main/packages/lane-registry#readme",
+  "bugs": { "url": "https://github.com/practice-library/runtime/issues" }
 }

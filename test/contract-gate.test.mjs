@@ -1,4 +1,4 @@
-// The contract gate of easyly-runtime (G-a and G-b of the library plan; criteria L2-R1 to L2-R4 of
+// The contract gate of @practice-library/runtime (G-a and G-b of the library plan; criteria L2-R1 to L2-R4 of
 // the L2 acceptance paper, version 4). Run by `node --test "test/*.test.mjs"` in pr.yml.
 // Dependencies: node:test, node:crypto, node:fs, node:child_process and typescript only.
 import { test } from 'node:test';
@@ -19,14 +19,8 @@ const KEYS_NEW = ['package', 'version', 'files', 'exports'];
 const VERSION = '0.1.0';
 const MANIFEST_OF = (name) => `packages/${name}/contract/${VERSION}/manifest.json`;
 
-// L2-R2: the three values every manifest carries, held here as constants.
-const SOURCE_REPOSITORY = 'ThePandoraBox/easyly-shell';
-const PLAN = '~/orca/w/decisions/cto-library-extraction-plan-2026-11-21-v4.md';
-const PLAN_SHA256 = 'f5534e8657b31c43d1db1ed195cc51c00858beddd5900ed2c984d37913973a2a';
-
-const KEYS = ['package', 'version', 'sourceRepository', 'sourceCommit', 'plan', 'planSha256', 'files', 'exports'];
-// A file the runtime added: its dist, its tsconfig.build.json, and its renamed package.json. These files are held to their sha256 alone.
-const ADDED = /^packages\/[a-z-]+\/(dist\/|tsconfig\.build\.json$|package\.json$)/;
+// The runtime pins these files by SHA-256 alone: package dist files, LICENSE, tsconfig.build.json and package.json; telemetry's events, acquisition, index and sink sources and its events and acquisition tests; and error-capture's index source.
+const ADDED = /^packages\/[a-z-]+\/(dist\/|LICENSE$|tsconfig\.build\.json$|package\.json$)|^packages\/telemetry\/src\/(events|acquisition|index|sink)\.ts$|^packages\/error-capture\/src\/index\.ts$|^packages\/telemetry\/test\/events\.test\.ts$|^packages\/telemetry\/test\/acquisition\.test\.ts$/;
 
 const read = (p) => readFileSync(join(ROOT, p));
 const readText = (p) => readFileSync(join(ROOT, p), 'utf8');
@@ -57,7 +51,7 @@ test('L2-R1 files', () => {
     const manifestPath = MANIFEST_OF(name);
 
     const fresh = WRITTEN_NEW.includes(name);
-    assert.deepEqual(Object.keys(m), fresh ? KEYS_NEW : KEYS, `${name}: manifest top-level keys`);
+    assert.deepEqual(Object.keys(m), KEYS_NEW, `${name}: manifest top-level keys`);
 
     // A tracked symlink (mode 120000) anywhere in the package is refused.
     const staged = git('ls-files', '-s', '--', folder).split('\n').filter(Boolean);
@@ -102,20 +96,12 @@ test('L2-R1 files', () => {
 });
 
 test('L2-R2 header', () => {
-  const commits = new Set();
   for (const name of PACKAGES) {
     const m = manifest(name);
     const p = pkgJson(name);
     assert.equal(m.package, p.name, `${name}: package is the package.json name`);
     assert.equal(m.version, VERSION, `${name}: version is ${VERSION}, the folder contract/${VERSION}/`);
-    if (WRITTEN_NEW.includes(name)) continue;
-    assert.equal(m.sourceRepository, SOURCE_REPOSITORY, `${name}: sourceRepository`);
-    assert.match(String(m.sourceCommit), /^[0-9a-f]{40}$/, `${name}: sourceCommit is 40 lower-case hex`);
-    assert.equal(m.plan, PLAN, `${name}: plan`);
-    assert.equal(m.planSha256, PLAN_SHA256, `${name}: planSha256`);
-    commits.add(m.sourceCommit);
   }
-  assert.equal(commits.size, 1, 'sourceCommit is the same in both manifests');
 });
 
 /** {values, types} exported by one module, each in `LC_ALL=C` order, by the TypeScript checker. */

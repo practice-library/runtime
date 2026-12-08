@@ -12,7 +12,7 @@ function run(args: string[]) {
   return { code, lines };
 }
 
-describe("easyly-lane-registrations", () => {
+describe("practice-lane-registrations", () => {
   const dir = mkdtempSync(join(tmpdir(), "lane-registry-"));
   const put = (name: string, v: unknown) => { const p = join(dir, name); writeFileSync(p, JSON.stringify(v)); return p; };
   const a = put("a.json", agri), h = put("h.json", health), s = put("s.json", settings), out = join(dir, "out.json");

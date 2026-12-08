@@ -1,4 +1,4 @@
-// @easyly/telemetry — Worker telemetry that lands in Cloudflare Analytics
+// @practice-library/telemetry — Worker telemetry that lands in Analytics
 // Engine and never in Supabase.
 //
 // The first half of the answer pruned what the database already holds. This

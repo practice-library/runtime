@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "files": [
     {
+      "path": "packages/role-gate/LICENSE",
+      "sha256": "f1941512a2b8cfbe913d7f0295c5e673bc1fb42a4a4903dcbefb70c16657ed9d"
+    },
+    {
       "path": "packages/role-gate/dist/index.d.ts",
       "sha256": "0e77c0b5dcb1e2f4983b34b3d85bdc0eb634489f66db656316eac1409aec0805"
     },
@@ -12,7 +16,7 @@
     },
     {
       "path": "packages/role-gate/package.json",
-      "sha256": "334f65abbdba16ea3b55630f466a9eddb4bd792a820b4d9f790e17ef1547a271"
+      "sha256": "7be049f672948d3d4f1c3a63c052057caf59c167eae48e39776e1845cb0838f6"
     },
     {
       "path": "packages/role-gate/src/index.ts",

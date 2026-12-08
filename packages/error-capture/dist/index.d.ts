@@ -1,5 +1,5 @@
 /**
- * @easyly/error-capture — uncaught server errors, recorded where an operator can see them.
+ * @practice-library/error-capture — uncaught server errors, recorded where an operator can see them.
  *
  * Every uncaught failure requires a `service_error` row. Measured
  * 2026-08-22: the table had **zero rows since it was created**, and the

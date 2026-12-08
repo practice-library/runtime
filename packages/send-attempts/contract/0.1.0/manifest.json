@@ -3,6 +3,10 @@
   "version": "0.1.0",
   "files": [
     {
+      "path": "packages/send-attempts/LICENSE",
+      "sha256": "f1941512a2b8cfbe913d7f0295c5e673bc1fb42a4a4903dcbefb70c16657ed9d"
+    },
+    {
       "path": "packages/send-attempts/dist/index.d.ts",
       "sha256": "0ca7e8466d3c725ba4ce55c509aa9c22823c4b7526115a43c4a1484423c91296"
     },
@@ -12,7 +16,7 @@
     },
     {
       "path": "packages/send-attempts/package.json",
-      "sha256": "a67371b416cc868589edbab3929e4e2c3b3f3962d9d86d3389e001a4010ecece"
+      "sha256": "6f129b4543012655143d641f6c5f4f6c500a846b14719f184abea8cbc2f34471"
     },
     {
       "path": "packages/send-attempts/src/index.ts",

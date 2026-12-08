@@ -174,27 +174,6 @@ describe("acquisition, and what it deliberately does not record", () => {
     }
   });
 
-  it.each([
-    ["Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15", "human"],
-    ["Mozilla/5.0 (Windows NT 10.0; Win64; x64) Chrome/120.0", "human"],
-    ["Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)", "bot"],
-    // LINK-PREVIEW FETCHERS ARE BOTS. The first draft of the classifier called
-    // these two people, and writing this table is what caught it: they fetch to
-    // render a card, not because anybody is reading. One share can produce
-    // several fetches and no visit — and 's Open Graph tag is precisely
-    // what summons them, so counting them would have shown a visitor jump
-    // caused entirely by our own change.
-    ["WhatsApp/2.23 A", "bot"],
-    ["facebookexternalhit/1.1 (+http://www.facebook.com/externalhit_uatext.php)", "bot"],
-    ["Slackbot-LinkExpanding 1.0", "bot"],
-    ["Twitterbot/1.0", "bot"],
-    ["curl/8.4.0", "bot"],
-    ["python-requests/2.31.0", "bot"],
-    ["Mozilla/5.0 HeadlessChrome/120.0", "bot"],
-  ])("classifies %s as %s", (ua, kind) => {
-    expect(clientKindOf(ua)).toBe(kind);
-  });
-
   it("counts a request with NO user-agent as a bot", () => {
     // Every real browser sends one. An absent UA is a script, and calling it a
     // person would inflate exactly the number this field exists to protect.
@@ -206,7 +185,9 @@ describe("acquisition, and what it deliberately does not record", () => {
     // The question is "is the traffic on the front door real". A field with
     // twenty values answers it worse than one with two.
     const kinds = new Set(
-      ["Googlebot", "curl/8", "Mozilla/5.0 Chrome/120", "bingbot", ""].map(clientKindOf),
+      ["Googlebot", "curl/8", "Mozilla/5.0 Chrome/120", "bingbot", ""].map((ua) =>
+        clientKindOf(ua, (lower) => lower.length < 10),
+      ),
     );
     expect([...kinds].sort()).toEqual(["bot", "human"]);
   });

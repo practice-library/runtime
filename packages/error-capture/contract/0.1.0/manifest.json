@@ -1,27 +1,26 @@
 {
   "package": "@practice-library/error-capture",
   "version": "0.1.0",
-  "sourceRepository": "ThePandoraBox/easyly-shell",
-  "sourceCommit": "f19edcce4c4e155078a0683ff21b55180c97da9c",
-  "plan": "~/orca/w/decisions/cto-library-extraction-plan-2026-11-21-v4.md",
-  "planSha256": "f5534e8657b31c43d1db1ed195cc51c00858beddd5900ed2c984d37913973a2a",
   "files": [
     {
+      "path": "packages/error-capture/LICENSE",
+      "sha256": "f1941512a2b8cfbe913d7f0295c5e673bc1fb42a4a4903dcbefb70c16657ed9d"
+    },
+    {
       "path": "packages/error-capture/dist/index.d.ts",
-      "sha256": "eb0b26258bd951b210156625719c661b473365f51170fdd65085d39d00d62f6b"
+      "sha256": "a082733dc2b106a3ce9ac3858e13f86fc9c4f30528f06fe785087ea5d6b6b3cb"
     },
     {
       "path": "packages/error-capture/dist/index.js",
-      "sha256": "eea1e249a262611f02d6dc0515695dd66955c017603ef12f948614a9936cc28c"
+      "sha256": "c6c73e723e2ccc72728985cc95478ea16c789dddfb440c7e4ae23b855667f5a3"
     },
     {
       "path": "packages/error-capture/package.json",
-      "sha256": "a6d916e608562e1610f3af1f692e54f05d2b34c59fdb644aa8b116539e2df7fa"
+      "sha256": "6a873b15599ce047d27899e624f2ff795022055c405b29b9f2d84a3f3fe105bc"
     },
     {
       "path": "packages/error-capture/src/index.ts",
-      "sha256": "1871525b81cb15713497fd4ba2522e134416daeb00857988b8b10e03d927936b",
-      "shellBlob": "de939627866662abc6e4c37fc542a72bcc25c0dc"
+      "sha256": "3fc39e4cbb8fa7b75e29858cd5355b723f02ac702091031f18c73e5be240f60a"
     },
     {
       "path": "packages/error-capture/test/error-kit.test.ts",
