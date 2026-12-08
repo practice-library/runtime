@@ -24,14 +24,14 @@ const BS = '\\';
 const FILE_MUTATIONS = [
   ['o2e', 'RS-5d', 'packages/redaction/leak2.json', `{"x": "${ESC}${U}${ESC}x"}`],
   ['o2m', 'RS-5d', 'packages/redaction/leak2.json', `{"x": "${S}${U}${ESC}x"}`],
-  ['o2u', 'RS-5d', 'packages/redaction/leak2.json', `{"x": "${ESC.toUpperCase()}${U.toUpperCase()}${ESC.toUpperCase()}x"}`],
+  ['o2u', 'RS-5d', 'packages/redaction/leak2.json', `{"x": "${BS}u002F${U.toUpperCase()}${BS}u002Fx"}`],
   ['o2h', 'RS-5d', 'packages/redaction/leak2.json', `{"x": "${ESC}${U.toLowerCase()}${S}x"}`],
   ['q1', 'RS-5f', 'packages/redaction/leak3.json', `{"x": "${ESC}${U}${BS}${S}x"}`],
   ['crl1', 'RS-CRL', 'packages/telemetry/src/events.ts', 'const ZZ = /(zzbot|zzspider|zzcrawl)/i;'],
   ['crl2', 'RS-CRL', 'packages/telemetry/dist/acquisition.js', 'const ZZ2 = /zzbot/;'],
 ];
 const COMMIT_MUTATIONS = [
-  ['o7', 'RS-5e', { message: `built in ${TERM}x/y` }],
+  ['o7', 'RS-5e', { message: `wrong build o7\n\nbuilt in ${TERM}x/y` }],
   ['o7s', 'RS-5e', { message: `see ${TERM}x/y` }],
   ['o7a', 'RS-5e', { authorName: `${TERM}x` }],
   ['o7e', 'RS-5e', { authorEmail: `x${TERM}x@example.invalid` }],
