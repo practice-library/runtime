@@ -224,7 +224,7 @@
     },
     {
       "path": "packages/pack-spec/package.json",
-      "sha256": "672714b6562eca5e5da38b26ee941c0fa271008baef0c415a84aa19d6878742d"
+      "sha256": "6535876ad97fe94065880130aeee3af60e8bc47d9fafe68ac6dae7d9408f0a36"
     },
     {
       "path": "packages/pack-spec/schema/registration.schema.json",

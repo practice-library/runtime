@@ -1,6 +1,6 @@
 {
   "name": "@practice-library/redaction",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "publishConfig": { "access": "public" },
   "type": "module",
   "description": "The redaction set of the library and its redactor: one list of the fields, key paths and text patterns that must never leave the process in an error capture or a telemetry event, kept as data in redaction-set.json, and the function that returns a copy of a value with each of them replaced by the marker. It never throws: on an internal error it returns the marker alone.",
