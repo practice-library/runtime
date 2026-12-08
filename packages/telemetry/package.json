@@ -1,6 +1,6 @@
 {
   "name": "@practice-library/telemetry",
-  "version": "0.2.0",
+  "version": "0.2.2",
   "publishConfig": { "access": "public" },
   "type": "module",
   "description": "Worker telemetry that lands in Cloudflare Analytics Engine and never in Supabase. Named fields mapped onto AE's positional blob/double slots from one declared schema, with the platform's own limits enforced in front of a silent drop.",

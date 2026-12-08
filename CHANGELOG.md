@@ -20,6 +20,10 @@ Each section is a tag; the date is the tag commit's date.
 - @practice-library/send-attempts 0.2.0: exports built JavaScript and type files from `dist`, not the source.
 - @practice-library/telemetry 0.2.0: exports built JavaScript and type files from `dist`, not the source.
 
+## v0.2.2
+
+Version-only release of the seven packages, with no code change; published from the organisation account.
+
 ## v0.5.1 (2026-11-30)
 
 - A file named `packs` is refused through the fault list (pack-spec, PR 12).
