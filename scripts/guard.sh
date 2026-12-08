@@ -2,16 +2,17 @@
 # Read-only guard rows over one ref of the repository: keeps machine-local home paths and crawler filters out.
 #
 # Usage: sh scripts/guard.sh <row>      row is one of RS-5d, RS-5f, RS-5e, RS-CRL
-# Reads ref ${RTREF:-main} of ${RTREPO:-the origin of the current clone} in a scratch clone it makes and removes.
+# Reads ref ${RTREF:-main} of ${RTREPO:-https://github.com/practice-library/runtime} in a scratch clone it makes and removes.
 # The ref must be the default branch, a tag or a commit id of that clone.
 # Exit 0: the row holds. Exit 1: the row found a hit, or a git command failed, or the ref has no files or commits.
-# Exit 2: the row name is unknown. Another status: the clone failed.
+# Exit 2: the row name is unknown, and nothing else. Another status: the clone failed.
 #
 # The denied term, a home-directory path prefix, is built from parts here and never written out whole,
 # so this file does not trip the guard it implements.
 
 row=$1
-repo=${RTREPO:-$(git remote get-url origin)} || exit 2
+# The default repository is the paper's Named constants row for RTREPO (E16), not the clone's origin: a fork or mirror must not change what is read.
+repo=${RTREPO:-https://github.com/practice-library/runtime}
 ref=${RTREF:-main}
 
 s=/
