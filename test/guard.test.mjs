@@ -1,15 +1,15 @@
 // Tests scripts/guard.sh against a temporary git repository: one wrong build per mutation row of the RT10-GUARD-2 paper
 // must make its row exit 1, a clean ref must exit 0 on all four rows, and an unknown row name must exit 2.
-// Dependencies: node:test, node:assert, node:fs, node:os, node:path, node:child_process and node:url only.
+// Dependencies: node:test, node:assert, node:fs, node:os, node:path and node:child_process only.
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
 
-const GUARD = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'scripts', 'guard.sh');
+// The suite runs from the repository root, as the contract gate does.
+const GUARD = resolve(process.cwd(), 'scripts', 'guard.sh');
 const ROWS = ['RS-5d', 'RS-5f', 'RS-5e', 'RS-CRL'];
 
 // The denied term and its escaped spellings are built from parts, so this file does not trip the guard it tests.
