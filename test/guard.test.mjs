@@ -19,7 +19,7 @@ const TERM = `${S}${U}${S}`;
 const ESC = '\\u002f';
 const BS = '\\';
 
-// One wrong build per row of the paper's mutations table: [tag, row, file, appended line] for a file change,
+// One wrong build per row of the paper's mutations table: [tag, row, file, replacement content] for a file change,
 // or [tag, row, identity fields] for a commit whose message, author or committer holds the term.
 const FILE_MUTATIONS = [
   ['o2e', 'RS-5d', 'packages/redaction/leak2.json', `{"x": "${ESC}${U}${ESC}x"}`],

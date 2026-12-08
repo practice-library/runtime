@@ -19,7 +19,7 @@ s=/
 u=Users
 bs='\\'
 term="$s$u$s"
-# JSON writes the slash as /; the last slash can also be written \/.
+# JSON can write a slash as backslash-u002f, and the last slash as backslash-slash.
 esc="${bs}u002f"
 last="$bs$s"
 
