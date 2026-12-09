@@ -1,6 +1,6 @@
 {
   "name": "@practice-library/lane-registry",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "publishConfig": { "access": "public" },
   "type": "module",
   "description": "The lane registry's logic, written once for every pack: the registrations and the host's settings composed into one configuration, the optional join parsed, the row offered at a menu number, the registered-row grant test, and the command that writes or checks the generated file.",

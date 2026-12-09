@@ -1,6 +1,6 @@
 {
   "name": "@practice-library/pack-spec",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "publishConfig": { "access": "public" },
   "type": "module",
   "description": "The pack spec's two JSON Schemas (draft 2020-12), the checks that read a pack's data parts against them, and the generator of the pack's bundle and provenance.",
