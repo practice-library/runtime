@@ -1,6 +1,6 @@
 {
   "name": "@practice-library/error-capture",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "publishConfig": { "access": "public" },
   "type": "module",
   "description": "Uncaught server errors, recorded where an operator can see them: the fingerprint of an error (which includes the app, so two apps failing on the same route cannot collide), the never-throwing capture, and a probe that tells \"nothing has failed\" from \"the recorder is broken\".",
