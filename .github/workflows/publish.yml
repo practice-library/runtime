@@ -54,15 +54,16 @@ jobs:
         run: node --test "test/*.test.mjs"
 
       # The names come from the package files at run time; none is typed here.
-      # Every package under packages/ is published, the root never, so the count is printed first.
+      # Every package under packages/ is a candidate, the root never, so the count is printed first.
+      # A name and version already on the registry is skipped at the Publish step, not published again.
       - name: List packages
         run: |
           count=0
           for dir in packages/*; do
-            echo "package: $(node -p "require('./${dir}/package.json').name")"
+            echo "package: $(node -p "const p = require('./${dir}/package.json'); p.name + '@' + p.version")"
             count=$((count + 1))
           done
-          echo "packages to publish: ${count}"
+          echo "packages under packages/: ${count}"
 
       # A private package cannot be published: stop before any publish if one is.
       - name: Refuse private packages
@@ -79,9 +80,24 @@ jobs:
       - name: Install npm for trusted publishing
         run: npm install --global npm@11.5.1
 
+      # A version the registry already holds cannot be published again, and one such package would stop the loop
+      # before the packages after it, so it is skipped: only the registry's own answer of that exact version skips;
+      # a name the registry does not know (E404) or any other answer goes on to publish, which fails loudly if wrong.
       - name: Publish
         run: |
+          published=0
+          skipped=0
           for dir in packages/*; do
-            echo "publishing: $(node -p "require('./${dir}/package.json').name")"
+            name="$(node -p "require('./${dir}/package.json').name")"
+            version="$(node -p "require('./${dir}/package.json').version")"
+            held="$(npm view "${name}@${version}" version 2>/dev/null || true)"
+            if [ "${held}" = "${version}" ]; then
+              echo "skipping: ${name}@${version} is already on the registry"
+              skipped=$((skipped + 1))
+              continue
+            fi
+            echo "publishing: ${name}@${version}"
             (cd "$dir" && npm publish --provenance --access public)
+            published=$((published + 1))
           done
+          echo "published: ${published}, skipped: ${skipped}"

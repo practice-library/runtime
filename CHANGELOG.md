@@ -4,6 +4,8 @@ Each section is a tag; the date is the tag commit's date.
 
 ## Unreleased
 
+- The publish workflow skips a package whose name and version the registry already holds, so one run publishes only what is new.
+
 - Make the seven packages publish-ready: public access in each package file, a root version of 0.2.0, and the publish workflow loops over packages/* only.
 
 - Rename the workspace root to `@practice-library/runtime` and move all seven packages to the `@practice-library` scope.
