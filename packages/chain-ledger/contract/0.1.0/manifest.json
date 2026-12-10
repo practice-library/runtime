@@ -12,7 +12,7 @@
     },
     {
       "path": "packages/chain-ledger/package.json",
-      "sha256": "928fc05a1baf0d035ef1ae2c896c3d30fef34afa9561445c7ef6bb415be5536a"
+      "sha256": "ec5339352a8aeaa074727e2049f5cbbca24282338357baf5923c0539b9fd087b"
     },
     {
       "path": "packages/chain-ledger/src/index.ts",
