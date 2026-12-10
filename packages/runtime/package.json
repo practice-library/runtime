@@ -1,6 +1,6 @@
 {
   "name": "@practice-library/runtime",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "publishConfig": { "access": "public" },
   "type": "module",
   "description": "Placeholder that holds the name. The run-time libraries are published as separate @practice-library packages; install the one you need.",
