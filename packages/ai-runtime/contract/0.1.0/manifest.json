@@ -20,7 +20,7 @@
     },
     {
       "path": "packages/ai-runtime/package.json",
-      "sha256": "025606a9c07b895c98720925f8c12f9b8b89e8feec42fd70f647552f435bec69"
+      "sha256": "44eac1578304e5fbca55d9d83ad94d8bfee2e3c814e8a6bc9c018f75ea8073a9"
     },
     {
       "path": "packages/ai-runtime/src/gateway.ts",
