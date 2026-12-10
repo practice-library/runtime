@@ -24,6 +24,8 @@ Each section is a tag; the date is the tag commit's date.
 
 - Two placeholders hold their names on npm and export nothing: `@practice-library/runtime` 0.2.4 and `@practice-library/engine` 0.0.1. A later version carries real code.
 
+- The two placeholders move to `@practice-library/runtime` 0.2.5 and `@practice-library/engine` 0.0.2, so each is published once from the publish workflow.
+
 ## v0.2.2 (2026-12-08)
 
 Version-only release of the seven packages, with no code change; published from the organisation account.

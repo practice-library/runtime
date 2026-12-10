@@ -1,6 +1,6 @@
 {
   "name": "@practice-library/engine",
-  "version": "0.0.1",
+  "version": "0.0.2",
   "publishConfig": { "access": "public" },
   "type": "module",
   "description": "Placeholder that holds the name. It exports nothing; a later version carries the package.",
