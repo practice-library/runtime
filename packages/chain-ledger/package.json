@@ -1,0 +1,38 @@
+{
+  "name": "@practice-library/chain-ledger",
+  "version": "0.2.4",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "description": "A tamper-evident append-only hash chain for SQL tables: the one place the chain hash is computed. Owns the genesis constant, the hash, the read-last/append/insert sequence, and the verify walk -- including the timestamptz round-trip normalization that is easy to miss. Deliberately does NOT own the domain field sets: what each table hashes differs, and that difference is real.",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "contract"
+  ],
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "true"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "^2.1.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/practice-library/runtime.git",
+    "directory": "packages/chain-ledger"
+  },
+  "homepage": "https://github.com/practice-library/runtime/tree/main/packages/chain-ledger#readme",
+  "bugs": {
+    "url": "https://github.com/practice-library/runtime/issues"
+  }
+}

@@ -11,10 +11,12 @@ import { fileURLToPath } from 'node:url';
 import ts from 'typescript';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
-const PACKAGES = ['error-capture', 'telemetry', 'lane-registry', 'send-attempts', 'role-gate', 'pack-spec', 'redaction'];
+const PACKAGES = ['error-capture', 'telemetry', 'lane-registry', 'send-attempts', 'role-gate', 'pack-spec', 'redaction',
+  'ai-runtime', 'chain-ledger', 'rate-limit', 'worker-kit'];
 // A package written new here, not carved from the shell: its manifest holds package, version, files ({path, sha256}) and
 // exports only, and its files are held to their sha256 alone (there is no shell blob to equal).
-const WRITTEN_NEW = ['lane-registry', 'send-attempts', 'role-gate', 'pack-spec', 'redaction'];
+const WRITTEN_NEW = ['lane-registry', 'send-attempts', 'role-gate', 'pack-spec', 'redaction',
+  'ai-runtime', 'chain-ledger', 'rate-limit', 'worker-kit'];
 const KEYS_NEW = ['package', 'version', 'files', 'exports'];
 const VERSION = '0.1.0';
 const MANIFEST_OF = (name) => `packages/${name}/contract/${VERSION}/manifest.json`;

@@ -1,0 +1,78 @@
+{
+  "package": "@practice-library/rate-limit",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "packages/rate-limit/dist/callerIp.d.ts",
+      "sha256": "09bfd3fafc34b4d944339293e7cb98c6d01a7233338757a55a4a6190d383048d"
+    },
+    {
+      "path": "packages/rate-limit/dist/callerIp.js",
+      "sha256": "c2cf1d18f788c5de70718efa6af3ffee4968f9c3a7c743d06cb754c63ea73993"
+    },
+    {
+      "path": "packages/rate-limit/dist/inMemoryLimiter.d.ts",
+      "sha256": "fba799a445bad86ea1116cf707441ce2bb3e158d2c5f8de4b1ccd98ee872215e"
+    },
+    {
+      "path": "packages/rate-limit/dist/inMemoryLimiter.js",
+      "sha256": "4f268d888d0a47e7671e6ae8c594911735e9dc7578dd5b98822d4b39921ab1f4"
+    },
+    {
+      "path": "packages/rate-limit/dist/index.d.ts",
+      "sha256": "1776e3f60e0c6a943bda45383744eaf12bef3cc6cd3a90b262eed768c436d7f8"
+    },
+    {
+      "path": "packages/rate-limit/dist/index.js",
+      "sha256": "f01997ead34d51b40e4a23b8cbb9c4f538228c0d04822c90f2e907404f30d1b4"
+    },
+    {
+      "path": "packages/rate-limit/package.json",
+      "sha256": "808e2f902065578cc960dd370257159e014aa8e230599f7a4f3cb59e73714f97"
+    },
+    {
+      "path": "packages/rate-limit/src/callerIp.ts",
+      "sha256": "9ea7c4aff5d03ea93456f97a71606ba3a0d164d90834057cf9698eb16b93ae42"
+    },
+    {
+      "path": "packages/rate-limit/src/inMemoryLimiter.ts",
+      "sha256": "2e1fe643bebde8ab3b2426a278ed24db6cef53134da7994c49b17a08a8dcc587"
+    },
+    {
+      "path": "packages/rate-limit/src/index.ts",
+      "sha256": "1776e3f60e0c6a943bda45383744eaf12bef3cc6cd3a90b262eed768c436d7f8"
+    },
+    {
+      "path": "packages/rate-limit/test/callerIp.test.ts",
+      "sha256": "b4331a76fefc29b2d8c7821f5598e0219a3244c7e32f19b45983a1265e0c1ab9"
+    },
+    {
+      "path": "packages/rate-limit/test/inMemoryLimiter.test.ts",
+      "sha256": "1ac7b933805abd4e737fb4941db22d3222815a3b4785290d8af72527f77146fe"
+    },
+    {
+      "path": "packages/rate-limit/tsconfig.build.json",
+      "sha256": "b0081d6b8052b6a5feb19160953e0b8b3dfc123312ec0068dcf5154ace537ae4"
+    },
+    {
+      "path": "packages/rate-limit/tsconfig.json",
+      "sha256": "240111fe4be3319606f061ca4918f68768e68f62a81310c78408f85ea62e40fc"
+    },
+    {
+      "path": "packages/rate-limit/vitest.config.ts",
+      "sha256": "ba3d58630de6cd29549ca415a804d893948eb8a41133dec64e8388349b164486"
+    }
+  ],
+  "exports": {
+    ".": {
+      "values": [
+        "checkInMemoryRateLimit",
+        "extractCallerIp",
+        "hashIp"
+      ],
+      "types": [
+        "ExtractCallerIpOptions"
+      ]
+    }
+  }
+}

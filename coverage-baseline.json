@@ -1,4 +1,16 @@
 {
+  "packages/ai-runtime": {
+    "statements": 100,
+    "branches": 98.14,
+    "functions": 100,
+    "lines": 100
+  },
+  "packages/chain-ledger": {
+    "statements": 100,
+    "branches": 100,
+    "functions": 100,
+    "lines": 100
+  },
   "packages/error-capture": {
     "statements": 100,
     "branches": 97.43,
@@ -16,6 +28,12 @@
     "branches": 92.92,
     "functions": 94.44,
     "lines": 96.31
+  },
+  "packages/rate-limit": {
+    "statements": 96.77,
+    "branches": 94.44,
+    "functions": 75,
+    "lines": 96.77
   },
   "packages/redaction": {
     "statements": 100,
@@ -40,5 +58,11 @@
     "branches": 98.13,
     "functions": 95.45,
     "lines": 99.57
+  },
+  "packages/worker-kit": {
+    "statements": 99.72,
+    "branches": 99.39,
+    "functions": 98.03,
+    "lines": 99.72
   }
 }

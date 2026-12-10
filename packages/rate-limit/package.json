@@ -1,0 +1,38 @@
+{
+  "name": "@practice-library/rate-limit",
+  "version": "0.2.4",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "description": "Shared rate-limiting primitives -- caller-IP extraction/hashing and an in-memory limiter. Does NOT provide a durable/DB-backed limiter: those are tied to each service's own storage, a real divergence rather than drift to silently reconcile.",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "contract"
+  ],
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "true"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "^2.1.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/practice-library/runtime.git",
+    "directory": "packages/rate-limit"
+  },
+  "homepage": "https://github.com/practice-library/runtime/tree/main/packages/rate-limit#readme",
+  "bugs": {
+    "url": "https://github.com/practice-library/runtime/issues"
+  }
+}

@@ -1,0 +1,301 @@
+{
+  "package": "@practice-library/worker-kit",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "packages/worker-kit/bin/build-client.mjs",
+      "sha256": "95aaeb17b38aa0953fa458496cbfd02699bc69921bccb9ff7e639296d23ce6b6"
+    },
+    {
+      "path": "packages/worker-kit/dev/bindingsContract.ts",
+      "sha256": "83e08046012772d33fd5aac7d07118a57a579c3926afb80d509181f90570f440"
+    },
+    {
+      "path": "packages/worker-kit/dev/playwright.ts",
+      "sha256": "abea585c782890be91063c4ff89dc21e9a83514e1f7e09bafecf55d99b45f084"
+    },
+    {
+      "path": "packages/worker-kit/dist/bin/build-client.d.mts",
+      "sha256": "9caed30be9833d843e9b8af2d0c2174b0e9de95bc7cfbcb3104cc2e585270776"
+    },
+    {
+      "path": "packages/worker-kit/dist/bin/build-client.mjs",
+      "sha256": "b7f543089e8caf56c7c89a5f9a9bc750bea12427007c402bf6266b9d06e8d137"
+    },
+    {
+      "path": "packages/worker-kit/dist/bindings.d.ts",
+      "sha256": "5feda558ec55309ac105138219adfc8ad42a20b984fb9d0bf282e61e1f7f1a57"
+    },
+    {
+      "path": "packages/worker-kit/dist/bindings.js",
+      "sha256": "ce102b5a45bd4dae73e44d9b7426986d0522061aab9ee9442b963199b7e1cb6c"
+    },
+    {
+      "path": "packages/worker-kit/dist/cookies.d.ts",
+      "sha256": "f96e8937f3392cac7349753b9225372a274e976d4420e97afc869433bca1b995"
+    },
+    {
+      "path": "packages/worker-kit/dist/cookies.js",
+      "sha256": "1bafefb1c1f9dc3959315d81761fb666db6961d37bd71810d4451016afeffa52"
+    },
+    {
+      "path": "packages/worker-kit/dist/dev/bindingsContract.d.ts",
+      "sha256": "5bd0832aba213618f3f2b810f2aad290a3d9149d9a6f36d0f19753a5e6971559"
+    },
+    {
+      "path": "packages/worker-kit/dist/dev/bindingsContract.js",
+      "sha256": "3e71f6186235a0a1195058a504e1c110915eb18ce2c732a562a279f74d4f8d3f"
+    },
+    {
+      "path": "packages/worker-kit/dist/dev/playwright.d.ts",
+      "sha256": "50e1212affb1567a23b452e740bc4468544a659f3fa439fa35a462a3b34462bb"
+    },
+    {
+      "path": "packages/worker-kit/dist/dev/playwright.js",
+      "sha256": "7ca172069d11d5df201e9c407bb4db36e69a4489fe2431fd1c72482dd2ff3e8f"
+    },
+    {
+      "path": "packages/worker-kit/dist/html.d.ts",
+      "sha256": "32fd37bda4cec7bce8024fd3934ea6264baf4a27357b271acf7f571c29c95774"
+    },
+    {
+      "path": "packages/worker-kit/dist/html.js",
+      "sha256": "41cbc7eb6f54be18be63676377647a81e34641489c569489e7a97069c96f630a"
+    },
+    {
+      "path": "packages/worker-kit/dist/index.d.ts",
+      "sha256": "62737896bc72789f681ce5faefaf055395ad1dba2710f7e8924a1a26c071b4f0"
+    },
+    {
+      "path": "packages/worker-kit/dist/index.js",
+      "sha256": "a6d200bdb8a699d64291e8f535da1d3262dd39784f8007aefa5974f441eb64da"
+    },
+    {
+      "path": "packages/worker-kit/dist/jsonBody.d.ts",
+      "sha256": "6c70c8eab72204a6993390cad1a209c9510b048714f75f7074b550fe7e9d9af7"
+    },
+    {
+      "path": "packages/worker-kit/dist/jsonBody.js",
+      "sha256": "9df455db9544aceb0b3e2a617169d79d55a2ab8f09ea866654fd4e261ec5b096"
+    },
+    {
+      "path": "packages/worker-kit/dist/machineGuard.d.ts",
+      "sha256": "e76b0783d7800b293adae0426101f0ced7e5bdb61d10b4aab237b23dc79f68d4"
+    },
+    {
+      "path": "packages/worker-kit/dist/machineGuard.js",
+      "sha256": "987981bc6c6dfd358fd248430aa09e721d8614c641edf6a42944f220861294bf"
+    },
+    {
+      "path": "packages/worker-kit/dist/routeInventory.d.ts",
+      "sha256": "0728fe015606ae34a1e16f027864291c2da65126a26aaa00cbe3879b93606cea"
+    },
+    {
+      "path": "packages/worker-kit/dist/routeInventory.js",
+      "sha256": "487b2d55bd33073f8415b55b5239259764d4e33adf34d598774aab54217803df"
+    },
+    {
+      "path": "packages/worker-kit/dist/router.d.ts",
+      "sha256": "f80376dbe1e2a74b1e88a31cc4472ce81a8019aaf336e1cfc4230fae1dcada32"
+    },
+    {
+      "path": "packages/worker-kit/dist/router.js",
+      "sha256": "3613c58986420e3dad00481f42dce7e8b4b9442e6099c2e50dd0176a6b1e803f"
+    },
+    {
+      "path": "packages/worker-kit/dist/securityHeaders.d.ts",
+      "sha256": "bc701385642ab703699c8519edd3bc7f518e83a32d58d1c9782454ea4ae8191f"
+    },
+    {
+      "path": "packages/worker-kit/dist/securityHeaders.js",
+      "sha256": "5b1096495ccdf4af048945b11fbe27563f8a27433e35be67cbfc993419a9fce1"
+    },
+    {
+      "path": "packages/worker-kit/dist/signedWebhook.d.ts",
+      "sha256": "281b9bba093ec89965f8b490ae631f4bdcbde1f42a222bc64d9ce23689c120f0"
+    },
+    {
+      "path": "packages/worker-kit/dist/signedWebhook.js",
+      "sha256": "6852b81cb8bf93b1086e538c09ade433b639d7653ca328b5965a6d6144ccd62e"
+    },
+    {
+      "path": "packages/worker-kit/package.json",
+      "sha256": "482b6bc882da5ebca4e44b9c7377f88d0a93debc61ac9863a4739a21a796ae8e"
+    },
+    {
+      "path": "packages/worker-kit/src/bindings.ts",
+      "sha256": "15f3c764815394793aa5ba2e18dcea321bab76c74f2497248fadbb4e562d0b16"
+    },
+    {
+      "path": "packages/worker-kit/src/cookies.ts",
+      "sha256": "7aba8d0982899604a2210e101cf13dd302cf7a71da5220c84c544b7c84900e85"
+    },
+    {
+      "path": "packages/worker-kit/src/html.ts",
+      "sha256": "02ae0d4571a08256a6af95b0dc1afb78ecb2d7fb9c2a1ac4ff4e2f7872ae8eb5"
+    },
+    {
+      "path": "packages/worker-kit/src/index.ts",
+      "sha256": "cf3c4d9a3534c7e83033b60bd92f0054b89562ff6d4ab748a2ff3fdc7a29b8f7"
+    },
+    {
+      "path": "packages/worker-kit/src/jsonBody.ts",
+      "sha256": "67a13840e3c9e1c100768b8265d366e2d26cea1b7cb427d6521bb63d3864ee3a"
+    },
+    {
+      "path": "packages/worker-kit/src/machineGuard.ts",
+      "sha256": "135c12b071d2539b19a0702aabbe1e76bc9bb2517aef549983727cc9528e62e5"
+    },
+    {
+      "path": "packages/worker-kit/src/routeInventory.ts",
+      "sha256": "bf6acaddd5fa33abdfc86a2c25f43c009d41d2b766b65a2adccf8d52a1e36c95"
+    },
+    {
+      "path": "packages/worker-kit/src/router.ts",
+      "sha256": "7b13f6b4549e1cfb0a6434d819893a18c7dc029a4c6651cfa4f0091b1b15f0ac"
+    },
+    {
+      "path": "packages/worker-kit/src/securityHeaders.ts",
+      "sha256": "acfc33e43578778d48e5d90d953a9840f716db3a5a5f33d5c4a86185ffa4b009"
+    },
+    {
+      "path": "packages/worker-kit/src/signedWebhook.ts",
+      "sha256": "8892d59d4141003578d74a6e41a069d52c084ac1c0198bc9f900b4685ec91661"
+    },
+    {
+      "path": "packages/worker-kit/test/bindings.test.ts",
+      "sha256": "4b3938f67ece36c20a4fb421c30eb31e986477f32488047105d39763b8dddfaa"
+    },
+    {
+      "path": "packages/worker-kit/test/cookies.test.ts",
+      "sha256": "7db0bbde45601fff3d4fc7caf2c5c8b8dc6ab79455b77264c986e360d5220b83"
+    },
+    {
+      "path": "packages/worker-kit/test/html.test.ts",
+      "sha256": "3b1f7f93428be9575a545a019cad0024150c671114ae6c8c045740b10a81d280"
+    },
+    {
+      "path": "packages/worker-kit/test/jsonBody.test.ts",
+      "sha256": "4c324a79b5c1ec7fbc2caf299469a25a6838441426dfaaf9d7b852d24a5c6bf2"
+    },
+    {
+      "path": "packages/worker-kit/test/machineGuard.test.ts",
+      "sha256": "09204a71dff633f5a333bf84b38f0d93c4039ca074f510148c4a81dd4ecd2ced"
+    },
+    {
+      "path": "packages/worker-kit/test/playwright.test.ts",
+      "sha256": "6c16e103fd134d4ffebf4f892468c7e2318907875bae6cb05909d53425903c46"
+    },
+    {
+      "path": "packages/worker-kit/test/routeInventory.test.ts",
+      "sha256": "e0e747649be995187b59774b60490b97d88cf4d6c119d25d559d84ca5f126e24"
+    },
+    {
+      "path": "packages/worker-kit/test/router.test.ts",
+      "sha256": "1249823b6d143059d80d76a3ccd86cd86fb26bf573485e341cd428130d65682e"
+    },
+    {
+      "path": "packages/worker-kit/test/securityHeaders.test.ts",
+      "sha256": "4b3b34d37cf0cfccbcc70bb6a33ac1dd992f871b111bde415e61edd1b8d7e5b1"
+    },
+    {
+      "path": "packages/worker-kit/test/signedWebhook.test.ts",
+      "sha256": "31d27102000391cbb4f8aef82e44f70c798a99922da13db38dd889b9e7fb3cae"
+    },
+    {
+      "path": "packages/worker-kit/tsconfig.build.bin.json",
+      "sha256": "52723a802e4c2cf4fdbf79218b68ad1c93dcb9b850c5ddfb4d55113a65006991"
+    },
+    {
+      "path": "packages/worker-kit/tsconfig.build.dev.json",
+      "sha256": "289f288f313a7f5baade6589a62a95999593bdfbdf6af9a9a7b26cfb162ff222"
+    },
+    {
+      "path": "packages/worker-kit/tsconfig.build.json",
+      "sha256": "b0081d6b8052b6a5feb19160953e0b8b3dfc123312ec0068dcf5154ace537ae4"
+    },
+    {
+      "path": "packages/worker-kit/tsconfig.json",
+      "sha256": "e297430ca327c3577374c23d336da64feaf4c7a2c3ff85f173d1871915d47163"
+    },
+    {
+      "path": "packages/worker-kit/vitest.config.ts",
+      "sha256": "14dea06b6ecf435ce9dac085a7ab89808421b641c7f7b9286ffab953e215cb76"
+    }
+  ],
+  "exports": {
+    ".": {
+      "values": [
+        "GATEWAY_BINDING",
+        "Raw",
+        "Router",
+        "SCRIPT_NONCE_HEADER",
+        "SignedWebhook",
+        "binding",
+        "bindingFetch",
+        "createScriptNonce",
+        "createWorkerEnv",
+        "errorResponse",
+        "esc",
+        "html",
+        "htmlResponse",
+        "json",
+        "machineGuarded",
+        "nonceAwareHeaders",
+        "page",
+        "pageResponse",
+        "parseJsonBody",
+        "parseJsonObject",
+        "raw",
+        "readCookie",
+        "readScriptNonce",
+        "redirect",
+        "registeredRoutes",
+        "securityHeaders",
+        "serializeCookie",
+        "withSecurityHeaders"
+      ],
+      "types": [
+        "BindingLookup",
+        "CookieOptions",
+        "GuardedHandler",
+        "Handler",
+        "PageOptions",
+        "ParsedBody",
+        "Received",
+        "RegisteredRoute",
+        "RouteContext",
+        "RouteLister",
+        "SecurityHeaderOptions",
+        "SignedWebhookOptions",
+        "WebhookRefusal",
+        "WorkerEnvHolder"
+      ]
+    },
+    "./bindings-contract": {
+      "values": [
+        "bindingsContract"
+      ],
+      "types": [
+        "BindingLookup",
+        "HolderSpecifiers",
+        "WorkerEnvModule"
+      ]
+    },
+    "./build-client": {
+      "values": [
+        "buildClient"
+      ],
+      "types": []
+    },
+    "./playwright": {
+      "values": [
+        "workerPlaywright",
+        "workerServerCommand"
+      ],
+      "types": [
+        "WorkerPlaywrightOptions"
+      ]
+    }
+  }
+}
