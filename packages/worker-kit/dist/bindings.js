@@ -44,8 +44,8 @@ export function binding(name, lookup) {
  * `null` rather than a throw, and rather than falling back to global `fetch`,
  * because the caller's two situations are different and only it can choose:
  * a gateway client may want "use the binding or report that there is
- * none", while a service still on Vercel legitimately wants the public URL. A
- * fallback baked in here would make the Vercel path indistinguishable from the
+ * none", while a service hosted outside Workers legitimately wants the public
+ * URL. A fallback baked in here would make that path indistinguishable from the
  * Workers path, which is the exact confusion this function exists to remove.
  *
  * A SERVICE BINDING IS TRANSPORT, NOT AUTHORIZATION. The target service still
@@ -88,8 +88,8 @@ export const GATEWAY_BINDING = "GATEWAY_WORKER";
  *      the package entry, a vitest alias resolving where node resolution does
  *      not, a future dual build — a package singleton silently SPLITS. The
  *      entrypoint sets one copy, every reader reads the other, every binding
- *      answers `null`, and every gateway call falls back to Anthropic while
- *      reporting success: a silent fallback reached by a new route.
+ *      answers `null`, and every gateway call takes the caller's fallback path
+ *      while reporting success: a silent fallback reached by a new route.
  *   2. EVERY CONSUMER SHARES IT. Today each service is its own Worker and its own
  *      bundle, so the blast radius is one. That is a property of today's
  *      deployment topology, not of the code, and it is not one this package

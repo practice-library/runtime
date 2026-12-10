@@ -226,8 +226,8 @@ describe("serializeCookie — Domain", () => {
   it("strips the dot only from the FRONT, never from inside the name", () => {
     // A mutant stripping the first character unconditionally, or matching the
     // dot anywhere, still produces something domain-shaped — and wrong.
-    expect(serializeCookie("s", "v", { domain: "farm.example.com" })).toContain(
-      "Domain=farm.example.com;",
+    expect(serializeCookie("s", "v", { domain: "app.example.com" })).toContain(
+      "Domain=app.example.com;",
     );
   });
 

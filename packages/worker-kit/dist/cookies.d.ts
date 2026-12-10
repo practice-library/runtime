@@ -10,7 +10,7 @@ export interface CookieOptions {
      * several.
      *
      * Omitted, a cookie is **host-only**: set on `example.com`, it is not
-     * sent to `farm.example.com`. That is the right default and it stays
+     * sent to `app.example.com`. That is the right default and it stays
      * the default — widening a session's reach is a decision, never a
      * convenience, so it has to be asked for by name.
      *
@@ -23,8 +23,8 @@ export interface CookieOptions {
 /**
  * A `Set-Cookie` value.
  *
- * Defaults are the secure ones — httpOnly, secure, SameSite=Lax — because the
- * only cookie this service sets is a session token, and a default that has to be
- * remembered is a default that will be forgotten.
+ * Defaults are the secure ones — httpOnly, secure, SameSite=Lax — because a
+ * session cookie is the common case, and a default that has to be remembered
+ * is a default that will be forgotten.
  */
 export declare function serializeCookie(name: string, value: string, options?: CookieOptions): string;

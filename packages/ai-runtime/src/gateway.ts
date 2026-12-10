@@ -2,17 +2,15 @@
  * The AI gateway as a completion source: callers hold one gateway key
  * instead of a separate LLM API key per provider.
  *
- * The gateway is an OpenAI-shaped facade over the host's Workers AI --
- * `POST /v1/chat/completions`, `Authorization: Bearer <key>`, and a
- * catalogue of `@cf/...` models. It is NOT an Anthropic proxy and serves no
- * Vendor model, which is the fact that decides how far this can go: moving a
- * call here changes WHICH MODEL answers, not just which wire it travels on.
+ * The gateway is an OpenAI-shaped chat-completions service:
+ * `POST /v1/chat/completions` with `Authorization: Bearer <key>`. It is not
+ * an Anthropic proxy; moving a call here changes which model answers.
  *
  * It suits tasks such as classification, where the caller maps any answer
- * outside its fixed label set to an "unknown" label and escalates it: a
- * weaker model there costs at worst a human reading a message a bot could
- * have answered. Moving free-text synthesis here changes what an end user
- * reads, and is the caller's decision to make.
+ * outside its fixed label set to an "unknown" label: a weaker model there
+ * costs at worst a wrong label on a task the caller can check. Moving
+ * free-text generation here changes what an end user reads, and is the
+ * caller's decision to make.
  *
  * Secrets are PARAMETERS, never a `process.env` read inside this package.
  * The caller supplies the url and the key at its own call site, where secret
@@ -35,12 +33,9 @@ export interface GatewayConfig {
  */
 export const GATEWAY_MODELS = {
   /**
-   * The gateway's `smart` TIER ALIAS, not a catalogue id — deliberately.
-   * Asking for a tier gets the whole priority-ordered chain behind it as
-   * fallback, so a head model that starts returning `content: null` degrades
-   * to the next model instead of to nothing. A pinned id would get exactly
-   * one model and no chain. An answer survives a model swap, so it takes the
-   * alias.
+   * The gateway's `smart` TIER ALIAS, not a model id. A tier alias selects
+   * the gateway's own model choice; a pinned id selects exactly one model.
+   * An answer survives a model swap, so it takes the alias.
    */
   synthesis: "smart",
 } as const;
@@ -55,10 +50,9 @@ export const DEFAULT_GATEWAY_MAX_TOKENS = 50;
  *
  * Returning `null` rather than throwing is what lets a service be honest about
  * running without the gateway instead of failing closed on a step that has a
- * working fallback. `completerWithFallback` turns that `null` into a reported
- * fallback rather than a silent one.
+ * working fallback.
  *
- * A blank or whitespace-only value counts as unset. Vercel and Wrangler both
+ * A blank or whitespace-only value counts as unset. Deployment tools
  * happily store an empty string for a variable somebody meant to fill in,
  * and `""` reaching the `Authorization` header would produce a 401 that
  * looks like a bad key rather than a missing one.
@@ -97,8 +91,8 @@ export class GatewayError extends Error {
  *
  * THROWS on transport failure and on any non-2xx, deliberately. Returning
  * `""` for those would be indistinguishable from a model that answered with
- * nothing, and the caller needs to tell "the gateway is down, use the
- * fallback" from "the model had nothing to say, escalate". `""` is reserved
+ * nothing, and the caller needs to tell "the gateway is down" from "the
+ * model had nothing to say". `""` is reserved
  * for the second: a well-formed response whose first choice carries no text.
  */
 export async function gatewayComplete(
@@ -156,9 +150,8 @@ export async function gatewayComplete(
  * classification -- the caller passes its own system prompt in the config
  * and decides what the answer means.
  *
- * An unconfigured gateway THROWS rather than falling back silently. A
- * deployment quietly paying another provider because a variable was never
- * set would look identical to success from the outside.
+ * An unconfigured gateway THROWS rather than falling back silently: an
+ * unset variable must not look identical to success from the outside.
  */
 export function gatewayCompleter(options: {
   gateway: GatewayConfig | null;
@@ -264,10 +257,8 @@ export function gatewayCompleterFrom(input: {
  * A `messages.create` client from the same two values, or a THROW naming them
  * when either is missing.
  *
- * Returning `null` here would let a caller fall back to a paid provider,
- * which makes an unset variable look identical to success from outside.
- * There is nothing to fall back to, so an unset variable must fail at the
- * call rather than at the invoice.
+ * Returning `null` here would make an unset variable look identical to
+ * success from outside, so an unset variable must fail at the call.
  *
  * The message names both missing values so the failure is actionable at the
  * only moment it is ever read. It is not a `process.env` read.
@@ -285,10 +276,9 @@ export function gatewayMessagesClientFrom(input: {
 /**
  * One transcription, through the gateway's `/v1/audio/transcriptions` route.
  *
- * The point of it is what the caller STOPS holding: no speech-to-text
- * vendor key and no direct vendor call, only the gateway's key. It lives
- * here for the same reason `gatewayComplete` does: callers each writing the
- * same fetch end up with subtly different versions of it.
+ * The caller holds only the gateway's key. It lives here for the same
+ * reason `gatewayComplete` does: callers each writing the same fetch end up
+ * with subtly different versions of it.
  *
  * `GatewayConfig` is REUSED RATHER THAN FORKED. A transcription needs the same
  * `baseUrl` and `apiKey` a completion does; `model`, `maxTokens` and `system`
@@ -297,10 +287,8 @@ export function gatewayMessagesClientFrom(input: {
  *
  * THROWS on transport failure and on any non-2xx, exactly as `gatewayComplete`
  * does and for its stated reason. There is one difference, and it is
- * deliberate: an empty transcript is a FAILURE here, not an empty answer. A
- * completion with nothing to say is a real product state; a voice note that
- * transcribed to nothing is indistinguishable from a note nobody spoke, and
- * passing that on downstream is a silent nothing.
+ * deliberate: an empty transcript is a failure here: a transcript of nothing
+ * is indistinguishable from silence.
  */
 /**
  * The `*From` shape for transcription: the same
@@ -331,10 +319,9 @@ export async function gatewayTranscribe(
         authorization: `Bearer ${config.apiKey}`,
         "content-type": "application/json",
       },
-      // `audio_url`, not bytes: the gateway fetches the media itself behind its
-      // own SSRF guard, which matches the media links chat channels already
-      // hand out. A caller with BYTES posts multipart to the same route
-      // directly; that path needs no utility here.
+      // `audio_url`, not bytes: the gateway fetches the media itself. A caller
+      // with BYTES posts multipart to the same route directly; that path
+      // needs no utility here.
       body: JSON.stringify({ audio_url: audioUrl }),
     });
   } catch (cause) {

@@ -20,24 +20,24 @@ function forkHash(prevHash: string, fields: Record<string, unknown>): string {
     .digest("hex");
 }
 
-const ADVANCE = {
+const ENTRY = {
   tenantId: "t1",
   contactId: "c1",
-  entryKind: "advance",
-  amount: 5000,
+  entryKind: "entry",
+  amount: 1,
   note: null,
-  createdAt: "2026-08-04T12:11:27.805Z",
+  createdAt: "2000-01-01T00:00:00.000Z",
 };
 
 describe("chainHash", () => {
   // THE POINT OF THE PACKAGE: it must reproduce what is
   // already stored, or adopting it silently invalidates live chains.
   it("reproduces the reference digest exactly", () => {
-    expect(chainHash(GENESIS_HASH, ADVANCE)).toBe(forkHash(GENESIS_HASH, ADVANCE));
+    expect(chainHash(GENESIS_HASH, ENTRY)).toBe(forkHash(GENESIS_HASH, ENTRY));
   });
 
   it("binds to the previous hash, so a rewrite upstream changes it", () => {
-    expect(chainHash(GENESIS_HASH, ADVANCE)).not.toBe(chainHash("a".repeat(64), ADVANCE));
+    expect(chainHash(GENESIS_HASH, ENTRY)).not.toBe(chainHash("a".repeat(64), ENTRY));
   });
 
   // Key order is part of the digest because JSON.stringify serializes in
@@ -336,7 +336,7 @@ describe("appendChainEntry under concurrency", () => {
   it("gives up with ChainContentionError rather than looping forever", async () => {
     const db = racingDb(Number.POSITIVE_INFINITY);
     await expect(
-      appendChainEntry<Row>({ db, table: "ledger_entry", scopeColumn: "scope_id", tenantId: "t9", fields: () => ({ amount: 1 }), columns: { amount: 1 }, now: () => "2026-01-01T00:00:00.000Z" }),
+      appendChainEntry<Row>({ db, table: "entries", scopeColumn: "scope_id", tenantId: "t9", fields: () => ({ amount: 1 }), columns: { amount: 1 }, now: () => "2026-01-01T00:00:00.000Z" }),
     ).rejects.toBeInstanceOf(ChainContentionError);
     expect(db.attempts).toBe(APPEND_RETRIES);
     // Nothing was written. Contention must never leave a partial row behind.
@@ -345,8 +345,8 @@ describe("appendChainEntry under concurrency", () => {
 
   it("names the table and scope in the contention error, so a log line is actionable", async () => {
     const db = racingDb(Number.POSITIVE_INFINITY);
-    const err = await appendChainEntry<Row>({ db, table: "ledger_entry", scopeColumn: "scope_id", tenantId: "t9", fields: () => ({ amount: 1 }), columns: { amount: 1 }, now: () => "2026-01-01T00:00:00.000Z" }).catch((e) => e);
-    expect(err.table).toBe("ledger_entry");
+    const err = await appendChainEntry<Row>({ db, table: "entries", scopeColumn: "scope_id", tenantId: "t9", fields: () => ({ amount: 1 }), columns: { amount: 1 }, now: () => "2026-01-01T00:00:00.000Z" }).catch((e) => e);
+    expect(err.table).toBe("entries");
     expect(err.tenantId).toBe("t9");
     expect(err.attempts).toBe(APPEND_RETRIES);
   });
@@ -542,7 +542,7 @@ describe("ChainContentionError says what happened, not merely that it happened",
   const contend = () =>
     appendChainEntry<Row>({
       db: racingDb(Number.POSITIVE_INFINITY),
-      table: "ledger_entry",
+      table: "entries",
       scopeColumn: "scope_id", tenantId: "t9",
       fields: () => ({ amount: 1 }),
       columns: { amount: 1 },
@@ -552,7 +552,7 @@ describe("ChainContentionError says what happened, not merely that it happened",
   it("carries a message naming the table, the scope and the attempt count", async () => {
     const err = await contend();
     expect(err.message).toBe(
-      `append to ledger_entry lost the race for scope t9's chain head ${APPEND_RETRIES} times; ` +
+      `append to entries lost the race for scope t9's chain head ${APPEND_RETRIES} times; ` +
         `no entry was written`,
     );
   });

@@ -4,19 +4,19 @@ import * as aiRuntime from "../src/index";
 /**
  * The package's scope rule, executable: this package is infra only --
  * client factories and model-id constants, nothing that decides WHAT gets
- * synthesized. `synthesizeBriefing`, `routeInboundQuery`, any prompt or
- * taxonomy belong to the caller, never here. An export appearing on this
+ * synthesized. No prompt or product function is exported; any prompt or
+ * taxonomy belongs to the caller, never here. An export appearing on this
  * list that isn't one of these names is a boundary widening this test turns
  * into a red diff.
  *
- * The gateway is an OpenAI-shaped facade over the host's Workers AI. What it
+ * The gateway is an OpenAI-shaped chat-completions service. What it
  * must NOT bring with it is any of the meaning: the system prompt is a config
  * field the caller fills, and the taxonomy never appears here. The last test
  * below rejects any export named after routing, prompts or taxonomy.
  */
 describe("package export surface", () => {
   it("exports exactly the gateway transport, its model ids, and its error type — and no vendor client", () => {
-    // No vendor client factory (`anthropic`, `completerWithFallback`) and no
+    // No vendor client factory and no
     // vendor model-id table is exported. This list IS the ban: adding a
     // vendor factory back means editing this line, in a PR, on purpose —
     // which is the only way it should ever be possible.

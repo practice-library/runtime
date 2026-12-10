@@ -164,6 +164,6 @@ export declare function withSecurityHeaders(res: Response, headers: Record<strin
  * treats a falsy `scriptNonce` as `'self'` alone, so passing the nonce through
  * unconditionally would be equivalent — but the explicit branch keeps the
  * default policy a single frozen object rather than rebuilding it per request,
- * which is CPU on a free-tier Worker (10ms/request) for no behavioural gain.
+ * which is CPU on a CPU-limited Worker for no behavioural gain.
  */
 export declare function nonceAwareHeaders(base?: SecurityHeaderOptions): (res: Response) => Response;

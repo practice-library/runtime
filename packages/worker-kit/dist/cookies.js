@@ -18,9 +18,9 @@ export function readCookie(req, name) {
 /**
  * A `Set-Cookie` value.
  *
- * Defaults are the secure ones — httpOnly, secure, SameSite=Lax — because the
- * only cookie this service sets is a session token, and a default that has to be
- * remembered is a default that will be forgotten.
+ * Defaults are the secure ones — httpOnly, secure, SameSite=Lax — because a
+ * session cookie is the common case, and a default that has to be remembered
+ * is a default that will be forgotten.
  */
 export function serializeCookie(name, value, options = {}) {
     const parts = [`${name}=${encodeURIComponent(value)}`];

@@ -20,7 +20,7 @@
     },
     {
       "path": "packages/chain-ledger/test/chain.test.ts",
-      "sha256": "ed36f38ff373c1b9da7db91a8d0ce43091d581cc3413b37dc70c7635c739455f"
+      "sha256": "0d3c6030d23345e9b919f7843bb01b8d262776976e665d82cf7e465aa8e6e1fe"
     },
     {
       "path": "packages/chain-ledger/tsconfig.build.json",

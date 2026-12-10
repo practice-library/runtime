@@ -9,31 +9,10 @@
  * ---------------------------------------------------------------------------
  * WHY THE DEFAULT IS `cf-connecting-ip` FIRST.
  *
- * An earlier default list was `["x-vercel-forwarded-for", "x-forwarded-for"]`.
- * The host documents that on a Worker — which runs BEFORE the proxy re-adds
- * it — `x-forwarded-for` is **absent**. Neither default header exists, so
- * `extractCallerIp` returned the literal fallback `"unknown"` for every honest
- * visitor, and `checkInMemoryRateLimit` bucketed the entire internet under one
- * key.
- *
- * Two consequences:
- *
- *  1. A login limiter of "20 attempts per 10 minutes **per IP**" behaves as
- *     20 attempts per 10 minutes **in total**. The twenty-first
- *     person to sign in was refused because of the twenty before them.
- *  2. Worse in the other direction: a caller who SENDS `x-forwarded-for` gets a
- *     bucket of their own, and can rotate it. The host cannot overwrite what
- *     it has not yet added at Worker time, so the one header the old default
- *     trusted was the one an attacker controlled — while the honest traffic it
- *     could not identify shared a single bucket.
- *
- * The default is now `cf-connecting-ip` FIRST. The host sets it on every
- * request that reaches a Worker and overwrites any client-supplied value, so it
- * is the only header here that is not attacker-controlled. `x-forwarded-for`
- * stays as a second entry for local development and other hosts, where
- * `cf-connecting-ip` is absent; on a Workers request the first always wins, so
- * the fallback is unreachable there rather than merely deprioritised.
- * `x-vercel-forwarded-for` is not in the default.
+ * Default is `cf-connecting-ip` first: the host sets it on every Worker
+ * request and overwrites a client-supplied value, so it is the only header
+ * here a client cannot forge. `x-forwarded-for` follows for local
+ * development.
  */
 import { createHash } from "node:crypto";
 
@@ -44,10 +23,11 @@ export interface ExtractCallerIpOptions {
    * `x-forwarded-for` for local development. See the module header for why
    * that order is a security property and not a preference. */
   headerNames?: string[];
-  /** Returned when no header yields a value. Default "unknown" — and worth knowing what it means: every caller that lands on
-   * the fallback shares ONE rate-limit bucket. That is the honest behaviour for
-   * a limiter that cannot tell callers apart, and it is why the header list
-   * above matters more than the window sizes do. */
+  /** Returned when no header yields a value. Default "unknown".
+   * Every caller that lands on the fallback shares ONE rate-limit bucket.
+   * That is the honest behaviour for a limiter that cannot tell callers
+   * apart, and it is why the header list above matters more than the window
+   * sizes do. */
   fallback?: string;
 }
 

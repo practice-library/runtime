@@ -31,7 +31,7 @@ describe("gatewayConfigFrom", () => {
     expect(gatewayConfigFrom({ baseUrl: "https://gw", apiKey: undefined, system: "s", model: "m" })).toBeNull();
   });
 
-  it("treats a blank value as unset — Vercel and Wrangler both store \"\" for a variable somebody meant to fill in", () => {
+  it("treats a blank value as unset — a deployment tool can store \"\" for a variable somebody meant to fill in", () => {
     expect(gatewayConfigFrom({ baseUrl: "https://gw", apiKey: "   ", system: "s", model: "m" })).toBeNull();
     expect(gatewayConfigFrom({ baseUrl: "  ", apiKey: "k", system: "s", model: "m" })).toBeNull();
   });
@@ -67,7 +67,7 @@ describe("gatewayConfigFrom", () => {
 describe("gatewayComplete", () => {
   it("posts the OpenAI-shaped body the gateway validates, with the key as a Bearer", async () => {
     const fetchImpl = ok({ choices: [{ message: { content: "invoice" } }] });
-    await gatewayComplete(CONFIG, "kitna paisa baaki hai?", fetchImpl);
+    await gatewayComplete(CONFIG, "hello", fetchImpl);
 
     const [url, init] = (fetchImpl as unknown as ReturnType<typeof vi.fn>).mock.calls[0];
     expect(url).toBe("https://gw.example/v1/chat/completions");
@@ -77,7 +77,7 @@ describe("gatewayComplete", () => {
     expect(body.max_tokens).toBe(50);
     expect(body.messages).toEqual([
       { role: "system", content: CONFIG.system },
-      { role: "user", content: "kitna paisa baaki hai?" },
+      { role: "user", content: "hello" },
     ]);
   });
 
@@ -167,13 +167,13 @@ describe("gatewayMessagesClient (the shape adapter that let the SDK leave)", () 
     const fetchImpl = ok({ choices: [{ message: { content: "x" } }] });
     const client = gatewayMessagesClient({ baseUrl: CONFIG.baseUrl, apiKey: CONFIG.apiKey }, fetchImpl);
     await client.messages.create({
-      model: "@cf/pinned/model",
+      model: "pinned-model",
       max_tokens: 10,
       system: "s",
       messages: [{ role: "user", content: "u" }],
     });
     const [, init] = (fetchImpl as unknown as ReturnType<typeof vi.fn>).mock.calls[0];
-    expect(JSON.parse(String((init as RequestInit).body)).model).toBe("@cf/pinned/model");
+    expect(JSON.parse(String((init as RequestInit).body)).model).toBe("pinned-model");
   });
 });
 
@@ -275,11 +275,11 @@ describe("gatewayTranscribe", () => {
   const ok = (body: unknown) => () => new Response(JSON.stringify(body), { status: 200 });
 
   it("POSTs the media URL to the gateway's audio route with the gateway key", async () => {
-    const { fetchImpl, calls } = stub(ok({ text: "aaj mandi mein bhaav tez" }));
+    const { fetchImpl, calls } = stub(ok({ text: "sample transcript" }));
 
     const out = await gatewayTranscribe(CONFIG, "https://media.test/n.ogg", fetchImpl);
 
-    expect(out).toBe("aaj mandi mein bhaav tez");
+    expect(out).toBe("sample transcript");
     expect(calls[0].url).toBe("https://gw.test/v1/audio/transcriptions");
     expect(calls[0].init.method).toBe("POST");
     // The GATEWAY's key, not a vendor's — which is the entire point of the
@@ -329,8 +329,8 @@ describe("gatewayTranscribe", () => {
 
   it("treats an EMPTY transcript as a failure too, unlike a completion", async () => {
     // The one deliberate difference from `gatewayComplete`, which returns "" for
-    // a model that had nothing to say. A voice note transcribing to nothing is
-    // indistinguishable from a note nobody spoke.
+    // a model that had nothing to say. A transcript of nothing is
+    // indistinguishable from silence.
     const { fetchImpl } = stub(ok({ text: "" }));
     await expect(gatewayTranscribe(CONFIG, "u", fetchImpl)).rejects.toThrow(/no transcript/);
   });

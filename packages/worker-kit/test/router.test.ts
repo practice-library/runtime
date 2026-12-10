@@ -18,8 +18,8 @@ function build() {
     .get("/login", ok("login"))
     .post("/api/auth/login", ok("submit"))
     .get("/open/:code", ok("open"))
-    .get("/enter/:tenantId", ok("enter"))
-    .get("/enter/:tenantId/as/:appUserId", ok("enterAs"));
+    .get("/a/:id", ok("a"))
+    .get("/a/:id/b/:sub", ok("aSub"));
 }
 
 const match = (method: string, path: string) =>
@@ -35,16 +35,16 @@ describe("Router", () => {
   });
 
   it("extracts params", () => {
-    const m = match("GET", "/enter/t-1/as/u-2");
+    const m = match("GET", "/a/t-1/b/u-2");
     expect(m).not.toBeNull();
-    expect(m !== 405 && m !== null && m.params).toEqual({ tenantId: "t-1", appUserId: "u-2" });
+    expect(m !== 405 && m !== null && m.params).toEqual({ id: "t-1", sub: "u-2" });
   });
 
   it("does NOT let a two-segment path match a three-segment route", () => {
-    // The dangerous failure: /enter/:tenantId swallowing /enter/x/as/y, or
+    // The dangerous failure: /a/:id swallowing /a/x/b/y, or
     // vice versa, would run one page's authorization for another page's URL.
-    const m = match("GET", "/enter/t-1");
-    expect(m !== 405 && m !== null && m.params).toEqual({ tenantId: "t-1" });
+    const m = match("GET", "/a/t-1");
+    expect(m !== 405 && m !== null && m.params).toEqual({ id: "t-1" });
   });
 
   it("returns null for an unknown path", () => {
@@ -142,10 +142,10 @@ describe("method registration and parameter decoding", () => {
  */
 describe("matched pattern", () => {
   it("reports the pattern, not the resolved path", () => {
-    const m = match("GET", "/enter/7f3a-1111-2222");
+    const m = match("GET", "/a/7f3a-1111-2222");
     expect(m).not.toBeNull();
     expect(m).not.toBe(405);
-    expect((m as { pattern: string }).pattern).toBe("/enter/:tenantId");
+    expect((m as { pattern: string }).pattern).toBe("/a/:id");
   });
 
   it("reports a static route's own path", () => {
@@ -158,9 +158,9 @@ describe("matched pattern", () => {
     expect((match("GET", "/") as { pattern: string }).pattern).toBe("/");
   });
 
-  it("distinguishes the two `/enter/` shapes, which differ only in length", () => {
-    expect((match("GET", "/enter/t1/as/u2") as { pattern: string }).pattern).toBe(
-      "/enter/:tenantId/as/:appUserId",
+  it("distinguishes the two `/a/` shapes, which differ only in length", () => {
+    expect((match("GET", "/a/t1/b/u2") as { pattern: string }).pattern).toBe(
+      "/a/:id/b/:sub",
     );
   });
 

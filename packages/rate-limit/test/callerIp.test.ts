@@ -39,7 +39,7 @@ describe("extractCallerIp", () => {
     expect(extractCallerIp(req)).toBe("5.6.7.8");
   });
 
-  it("no longer reads x-vercel-forwarded-for — nothing can send it, the projects are deleted", () => {
+  it("does not read x-vercel-forwarded-for by default: it is not in the default list", () => {
     const req = reqWithHeaders({ "x-vercel-forwarded-for": "1.2.3.4" });
     expect(extractCallerIp(req)).toBe("unknown");
   });

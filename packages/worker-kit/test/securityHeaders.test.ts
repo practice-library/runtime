@@ -149,8 +149,8 @@ describe("connect-src", () => {
   it("appends declared origins AFTER 'self', never replacing it", () => {
     // Dropping 'self' would break every same-origin fetch the service makes, and
     // it would do so only in a browser — no test that stubs fetch would see it.
-    const c = csp(securityHeaders({ connectSrc: ["https://*.database.co"] }));
-    expect(c).toContain("connect-src 'self' https://*.database.co");
+    const c = csp(securityHeaders({ connectSrc: ["https://*.db.example"] }));
+    expect(c).toContain("connect-src 'self' https://*.db.example");
   });
 
   it("takes more than one origin", () => {
@@ -323,7 +323,7 @@ describe("nonceAwareHeaders", () => {
     // not the other gave mounted responses a different policy from unmounted
     // ones, silently. Here the options are named once, so this test can assert
     // both branches agree on everything except the nonce.
-    const opts = { connectSrc: ["https://*.database.co"], hstsMaxAge: 1234 };
+    const opts = { connectSrc: ["https://*.db.example"], hstsMaxAge: 1234 };
     const wrap = nonceAwareHeaders(opts);
     const plain = wrap(new Response("x"));
     const withNonce = wrap(nonced(createScriptNonce()));
@@ -335,7 +335,7 @@ describe("nonceAwareHeaders", () => {
     expect(plain.headers.get("strict-transport-security")).toBe(
       withNonce.headers.get("strict-transport-security"),
     );
-    expect(plain.headers.get("content-security-policy")).toContain("https://*.database.co");
+    expect(plain.headers.get("content-security-policy")).toContain("https://*.db.example");
     expect(plain.headers.get("strict-transport-security")).toContain("max-age=1234");
   });
 

@@ -8,7 +8,7 @@
     },
     {
       "path": "packages/worker-kit/dev/bindingsContract.ts",
-      "sha256": "83e08046012772d33fd5aac7d07118a57a579c3926afb80d509181f90570f440"
+      "sha256": "4d8adb50fa137716a2f74d249be3b8bd7fea1b83ea652f303666a4723c423bbf"
     },
     {
       "path": "packages/worker-kit/dev/playwright.ts",
@@ -24,19 +24,19 @@
     },
     {
       "path": "packages/worker-kit/dist/bindings.d.ts",
-      "sha256": "5feda558ec55309ac105138219adfc8ad42a20b984fb9d0bf282e61e1f7f1a57"
+      "sha256": "eeda64246255b047cd5b812cd11cfcc668b8f564813b8314315ca83731e56ef1"
     },
     {
       "path": "packages/worker-kit/dist/bindings.js",
-      "sha256": "ce102b5a45bd4dae73e44d9b7426986d0522061aab9ee9442b963199b7e1cb6c"
+      "sha256": "19312ead292013fddb13054f2e0efafe823ac9cf6b9c70ab77f0e4395c402c5e"
     },
     {
       "path": "packages/worker-kit/dist/cookies.d.ts",
-      "sha256": "f96e8937f3392cac7349753b9225372a274e976d4420e97afc869433bca1b995"
+      "sha256": "9f60ca5cb7ca3391a973007b8f0426a2986521850e24c38fddf7fe4ebacd92db"
     },
     {
       "path": "packages/worker-kit/dist/cookies.js",
-      "sha256": "1bafefb1c1f9dc3959315d81761fb666db6961d37bd71810d4451016afeffa52"
+      "sha256": "998c5e62e175a317298c715a14c9ff6eda52f9147fc9e9ad2daa75eaa54b8317"
     },
     {
       "path": "packages/worker-kit/dist/dev/bindingsContract.d.ts",
@@ -44,7 +44,7 @@
     },
     {
       "path": "packages/worker-kit/dist/dev/bindingsContract.js",
-      "sha256": "3e71f6186235a0a1195058a504e1c110915eb18ce2c732a562a279f74d4f8d3f"
+      "sha256": "f54818d72164b044dbac8b5a3429a3ede2506c6d50c6716e507d0784a63b1d37"
     },
     {
       "path": "packages/worker-kit/dist/dev/playwright.d.ts",
@@ -56,11 +56,11 @@
     },
     {
       "path": "packages/worker-kit/dist/html.d.ts",
-      "sha256": "32fd37bda4cec7bce8024fd3934ea6264baf4a27357b271acf7f571c29c95774"
+      "sha256": "cc36a06dc7745021f9024a5c44ba4aa61994eb61d2bb876c098077559f8f2a1e"
     },
     {
       "path": "packages/worker-kit/dist/html.js",
-      "sha256": "41cbc7eb6f54be18be63676377647a81e34641489c569489e7a97069c96f630a"
+      "sha256": "a4988bcb45e7ba1d496219b850290a7faedfd666670d148ba57d3fca7b322e14"
     },
     {
       "path": "packages/worker-kit/dist/index.d.ts",
@@ -76,7 +76,7 @@
     },
     {
       "path": "packages/worker-kit/dist/jsonBody.js",
-      "sha256": "9df455db9544aceb0b3e2a617169d79d55a2ab8f09ea866654fd4e261ec5b096"
+      "sha256": "a5943d6494f7315f8e1b8f44e5dbe79a3e983c183bcdcf70529139705b08b56c"
     },
     {
       "path": "packages/worker-kit/dist/machineGuard.d.ts",
@@ -104,15 +104,15 @@
     },
     {
       "path": "packages/worker-kit/dist/securityHeaders.d.ts",
-      "sha256": "bc701385642ab703699c8519edd3bc7f518e83a32d58d1c9782454ea4ae8191f"
+      "sha256": "fb607b4994ac98f1d996a67b8cce5012604626d0e67e78253af7db28145fee8f"
     },
     {
       "path": "packages/worker-kit/dist/securityHeaders.js",
-      "sha256": "5b1096495ccdf4af048945b11fbe27563f8a27433e35be67cbfc993419a9fce1"
+      "sha256": "dbbf81a1247a1bc2ec84b2d7f1a72b40c6c0b29a6cca2c81fc17b7a5ce69e24a"
     },
     {
       "path": "packages/worker-kit/dist/signedWebhook.d.ts",
-      "sha256": "281b9bba093ec89965f8b490ae631f4bdcbde1f42a222bc64d9ce23689c120f0"
+      "sha256": "a9fb604ae3b53c4f5160c6d809467f280bc54894ad4313b4f5aff8fa49ff0ac1"
     },
     {
       "path": "packages/worker-kit/dist/signedWebhook.js",
@@ -120,19 +120,19 @@
     },
     {
       "path": "packages/worker-kit/package.json",
-      "sha256": "482b6bc882da5ebca4e44b9c7377f88d0a93debc61ac9863a4739a21a796ae8e"
+      "sha256": "bf1f73c983b5c594f1ff14211f5957fb94d0d110b34bc29693eb7f4ba09cae52"
     },
     {
       "path": "packages/worker-kit/src/bindings.ts",
-      "sha256": "15f3c764815394793aa5ba2e18dcea321bab76c74f2497248fadbb4e562d0b16"
+      "sha256": "8ecadd8a9ad4aa89b4c91c6485b8d26df271829aa72a0e8d8401c596670eb87c"
     },
     {
       "path": "packages/worker-kit/src/cookies.ts",
-      "sha256": "7aba8d0982899604a2210e101cf13dd302cf7a71da5220c84c544b7c84900e85"
+      "sha256": "26a68390d742380ffed545b370e169c98f215ed74468434cd9f17761f3a3383c"
     },
     {
       "path": "packages/worker-kit/src/html.ts",
-      "sha256": "02ae0d4571a08256a6af95b0dc1afb78ecb2d7fb9c2a1ac4ff4e2f7872ae8eb5"
+      "sha256": "b02181d8569e8a95d6fc568616a2865ea097fcc38a54b17c739b3afd9d90c94f"
     },
     {
       "path": "packages/worker-kit/src/index.ts",
@@ -140,7 +140,7 @@
     },
     {
       "path": "packages/worker-kit/src/jsonBody.ts",
-      "sha256": "67a13840e3c9e1c100768b8265d366e2d26cea1b7cb427d6521bb63d3864ee3a"
+      "sha256": "87defc42f618694940cf9f9ab6c524a80d609a443e2435ae4400239aa540a657"
     },
     {
       "path": "packages/worker-kit/src/machineGuard.ts",
@@ -156,11 +156,11 @@
     },
     {
       "path": "packages/worker-kit/src/securityHeaders.ts",
-      "sha256": "acfc33e43578778d48e5d90d953a9840f716db3a5a5f33d5c4a86185ffa4b009"
+      "sha256": "24d8d05c2e1f6f52e97ea2b1fafb71c591169c03b6c6b3c1b7f0de077b8d4560"
     },
     {
       "path": "packages/worker-kit/src/signedWebhook.ts",
-      "sha256": "8892d59d4141003578d74a6e41a069d52c084ac1c0198bc9f900b4685ec91661"
+      "sha256": "a05aa2d3cd4f21c473c9bda27cb56db6bb8701d6b4fe1efb7d1a3d8e171b1d06"
     },
     {
       "path": "packages/worker-kit/test/bindings.test.ts",
@@ -168,7 +168,7 @@
     },
     {
       "path": "packages/worker-kit/test/cookies.test.ts",
-      "sha256": "7db0bbde45601fff3d4fc7caf2c5c8b8dc6ab79455b77264c986e360d5220b83"
+      "sha256": "9c604255ac5d866b937999244d14aad40c13b2611e8ff50b86722a48ca81ddb7"
     },
     {
       "path": "packages/worker-kit/test/html.test.ts",
@@ -192,11 +192,11 @@
     },
     {
       "path": "packages/worker-kit/test/router.test.ts",
-      "sha256": "1249823b6d143059d80d76a3ccd86cd86fb26bf573485e341cd428130d65682e"
+      "sha256": "c41e93ca548c2c37883fa5a0c3de8af5c92ea15859f48fa528a4a1d402b7c67d"
     },
     {
       "path": "packages/worker-kit/test/securityHeaders.test.ts",
-      "sha256": "4b3b34d37cf0cfccbcc70bb6a33ac1dd992f871b111bde415e61edd1b8d7e5b1"
+      "sha256": "40e06b43f82670b50f9db644d936e601316db0a30f725ccb89aec530f96a07cb"
     },
     {
       "path": "packages/worker-kit/test/signedWebhook.test.ts",

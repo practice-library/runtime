@@ -281,7 +281,7 @@ export function withSecurityHeaders(res: Response, headers: Record<string, strin
  * treats a falsy `scriptNonce` as `'self'` alone, so passing the nonce through
  * unconditionally would be equivalent — but the explicit branch keeps the
  * default policy a single frozen object rather than rebuilding it per request,
- * which is CPU on a free-tier Worker (10ms/request) for no behavioural gain.
+ * which is CPU on a CPU-limited Worker for no behavioural gain.
  */
 export function nonceAwareHeaders(
   base: SecurityHeaderOptions = {},
@@ -296,7 +296,7 @@ export function nonceAwareHeaders(
       // `scriptNonce` as `'self'` alone, so passing it through unconditionally
       // would behave identically — at the cost of rebuilding the whole header
       // map on every nonce-free request, which is most of them. That is CPU on
-      // a free-tier Worker (10ms/request) for no behavioural gain.
+      // a CPU-limited Worker for no behavioural gain.
       nonce === undefined ? frozen : securityHeaders({ ...base, scriptNonce: nonce }),
     );
   };

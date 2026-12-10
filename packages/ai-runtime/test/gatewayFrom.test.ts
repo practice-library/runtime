@@ -42,11 +42,11 @@ describe("gatewayCompleterFrom", () => {
       fetchImpl: impl,
     });
 
-    expect(await complete("kitna stock bacha?")).toBe("invoice");
+    expect(await complete("what is the price?")).toBe("invoice");
     expect(calls[0]?.url).toBe("https://gw.example/v1/chat/completions");
     expect(bodyOf(calls[0]!.init).messages).toEqual([
       { role: "system", content: "Reply with only the label." },
-      { role: "user", content: "kitna stock bacha?" },
+      { role: "user", content: "what is the price?" },
     ]);
   });
 
@@ -136,7 +136,7 @@ describe("gatewayMessagesClientFrom", () => {
       model: GATEWAY_MODELS.synthesis,
       max_tokens: 500,
       system: "extract records",
-      messages: [{ role: "user", content: "aaj 40 bori aayi" }],
+      messages: [{ role: "user", content: "hello" }],
     });
 
     expect(res.content[0]).toEqual({ type: "text", text: "invoice" });
@@ -301,13 +301,13 @@ describe("gatewayTranscribeFrom", () => {
     const calls: Array<{ url: string; init: RequestInit }> = [];
     const impl = vi.fn(async (url: unknown, init: unknown) => {
       calls.push({ url: String(url), init: init as RequestInit });
-      return new Response(JSON.stringify({ text: "two sacks" }), { status: 200 });
+      return new Response(JSON.stringify({ text: "sample transcript" }), { status: 200 });
     }) as unknown as typeof fetch;
     const text = await gatewayTranscribeFrom(
       { baseUrl: "https://gw.example/", apiKey: "k", fetchImpl: impl },
       "https://media.example/a.ogg"
     );
-    expect(text).toBe("two sacks");
+    expect(text).toBe("sample transcript");
     expect(calls[0]?.url).toBe("https://gw.example/v1/audio/transcriptions");
     expect(bodyOf(calls[0]!.init)).toEqual({ audio_url: "https://media.example/a.ogg" });
   });

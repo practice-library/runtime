@@ -145,9 +145,10 @@ export function bindingsContract(service: string, mod: WorkerEnvModule, holder: 
       // an alias specifier while a reader calls `gatewayFetch` through a
       // relative one. One module, two specifiers: if they ever resolved to two
       // module records, the entrypoint would set one holder while every reader
-      // read the other — `null` for every binding, a fall back to Anthropic on
-      // every call, reported as success. A silent fallback, and nothing else in the suite would notice, because
-      // `null` is also the correct answer off-Workers.
+      // read the other — `null` for every binding, the caller's fallback path
+      // on every call, reported as success. A silent fallback, and nothing
+      // else in the suite would notice, because `null` is also the correct
+      // answer off-Workers.
       const viaAlias = await holder.viaAlias();
       const viaRelative = await holder.viaRelative();
       const svc = { fetch: () => Promise.resolve(new Response("ok")) };

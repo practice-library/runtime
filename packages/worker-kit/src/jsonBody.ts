@@ -10,7 +10,7 @@
 // caller.
 //
 // WHAT STAYS OUT: HMAC-verified webhooks. Those need the raw body bytes,
-// not `req.json()`. Razorpay is the named case.
+// not `req.json()`. A payment processor's signed webhook is the usual case.
 
 import { json } from "./html.js";
 import type { ZodError, ZodTypeAny, output as ZodOutput } from "zod";

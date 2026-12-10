@@ -9,7 +9,7 @@ export type Received<E> = {
     response: Response;
 };
 export interface SignedWebhookOptions<E> {
-    /** The header the processor signs the body into, e.g. `x-razorpay-signature`. */
+    /** The header the processor signs the body into, e.g. `x-signature`. */
     header: string;
     /** Most body this route will hash. Checked BEFORE the HMAC, after nothing. */
     maxBytes?: number;

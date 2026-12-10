@@ -4,19 +4,19 @@
   "files": [
     {
       "path": "packages/ai-runtime/dist/gateway.d.ts",
-      "sha256": "21866e2601b84deeb6c0336ea28ca7b441f7d001047bdf09fd079cf31e4c6a5e"
+      "sha256": "ce1664ac88e9e58f0ba7cec2b3c7b2fab599a55ae14014f494d4942a8ca86cce"
     },
     {
       "path": "packages/ai-runtime/dist/gateway.js",
-      "sha256": "82b5b2c3b3fe7c4d4e83215f639bcd69d95fb82fa054a2c5120e1c1e23ab3807"
+      "sha256": "b6b0cd1de9d8f7fb0d8ef89684c5fd437328f02752690e4c51a67f0faaa453f8"
     },
     {
       "path": "packages/ai-runtime/dist/index.d.ts",
-      "sha256": "4d25c9a127b19c7f2fff2bb9b34a38f81599578e8f8befcb6c3b27232865af35"
+      "sha256": "5941b638810dff1e27f9f42cec3295bd56dda76ed7a3659bb246a262ae0dd174"
     },
     {
       "path": "packages/ai-runtime/dist/index.js",
-      "sha256": "94b4331df00e6a44238e5521450649c7f351a9e8d0a8e61cd4451b8cb189cd21"
+      "sha256": "d5f33a11e601b63edbbd672aa8b81de0c5b9edff55ad1f023fad4135dcf76086"
     },
     {
       "path": "packages/ai-runtime/package.json",
@@ -24,23 +24,23 @@
     },
     {
       "path": "packages/ai-runtime/src/gateway.ts",
-      "sha256": "d03e7ce61708fcbee8fc1df5c21834493988d826bd0aaff2dd1e2cb7db926ccc"
+      "sha256": "0732c6a01ebb717e165416f4cdc0818306b736abf5e4eb5762f4be1d37417dbb"
     },
     {
       "path": "packages/ai-runtime/src/index.ts",
-      "sha256": "63ee0486c46fa24919d09bdd1e1ef117046011c2ce09a4168ae7726bb6b18945"
+      "sha256": "e22a784cb1faafc22e02fac94441f36911343e6cbfdb9512e4e4cb2f069b194a"
     },
     {
       "path": "packages/ai-runtime/test/exports.test.ts",
-      "sha256": "f8d37b7819534119c5054a4e932d2e69fe87c4c3967f2eeaa73d3ac7bc4fdc91"
+      "sha256": "14bd1eae9ffb39dba68fcbdd4c2c69767c36398a1ef4c598ebbfafc560614ef2"
     },
     {
       "path": "packages/ai-runtime/test/gateway.test.ts",
-      "sha256": "89fd992ff38fd0a65535808edd4f864f0f76fac3d3c663f009fb716ac85fd7ff"
+      "sha256": "6628e3806ff03d59b3b4afe0081d3f29e4080e127eac5d3ad042be15ab025532"
     },
     {
       "path": "packages/ai-runtime/test/gatewayFrom.test.ts",
-      "sha256": "664c9f7bc4faed2c33bf1a52ff232b2c5bdb4620ddf5606118155cab23f8b31f"
+      "sha256": "5943ebc387dcd42728ff37f82d0dff8b07076855aacd9e7068a32a20f092505b"
     },
     {
       "path": "packages/ai-runtime/tsconfig.build.json",

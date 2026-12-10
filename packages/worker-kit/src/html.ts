@@ -107,9 +107,9 @@ export interface PageOptions {
  *
  * `head` appends to `<head>`, and exists for exactly one class of thing: tags a
  * third party requires to be there and that must be INSIDE the head to count.
- * Google's site-verification markup tag is the first — the OAuth branding review
- * refuses a home page whose domain is unverified, and the markup method is the
- * only one of Google's three a Worker can serve without touching DNS.
+ * A site-verification markup tag is the usual case: a third-party
+ * verification may require this tag, and the markup method is one a Worker
+ * can serve without touching DNS.
  *
  * It takes `Raw`, not a string, so the caller has to have gone through `html`
  * or `raw` to build it — an escape hatch that is at least a NAMED one.
