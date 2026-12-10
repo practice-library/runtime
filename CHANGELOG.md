@@ -4,7 +4,9 @@ Each section is a tag; the date is the tag commit's date.
 
 ## Unreleased
 
+- Four packages join the repository at 0.2.4 and are published for the first time: `@practice-library/ai-runtime`, `@practice-library/chain-ledger`, `@practice-library/rate-limit` and `@practice-library/worker-kit`. Their code is unchanged apart from comments, two message texts and one header name: the gateway's missing-configuration error now reads "gateway base URL / API key not set", and `SCRIPT_NONCE_HEADER` is `x-script-nonce`. The seven packages already published stay at 0.2.3.
 - The publish workflow skips a package whose name and version the registry already holds, so one run publishes only what is new.
+- One failed publish no longer stops the packages after it; the step lists every failure and fails at the end.
 
 - Make the seven packages publish-ready: public access in each package file, a root version of 0.2.0, and the publish workflow loops over packages/* only.
 

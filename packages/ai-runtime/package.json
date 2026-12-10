@@ -1,0 +1,39 @@
+{
+  "name": "@practice-library/ai-runtime",
+  "version": "0.2.4",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "description": "AI gateway client (OpenAI-shaped chat completions, Anthropic-shaped messages adapter, audio transcription) and model-id role constants. Infra only: no domain vocabulary, no prompts, no product decisions. Secrets are passed as parameters, never read from process.env inside this package.",
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "contract"
+  ],
+  "scripts": {
+    "build": "tsc --noEmit -p tsconfig.json && tsc -p tsconfig.build.json",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "true"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@vitest/coverage-v8": "^2.1.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.1.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/practice-library/runtime.git",
+    "directory": "packages/ai-runtime"
+  },
+  "homepage": "https://github.com/practice-library/runtime/tree/main/packages/ai-runtime#readme",
+  "bugs": {
+    "url": "https://github.com/practice-library/runtime/issues"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "name": "@practice-library/worker-kit",
+  "version": "0.2.4",
+  "publishConfig": {
+    "access": "public"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": "./dist/index.js",
+    "./build-client": "./dist/bin/build-client.mjs",
+    "./playwright": "./dist/dev/playwright.js",
+    "./bindings-contract": "./dist/dev/bindingsContract.js"
+  },
+  "files": [
+    "dist",
+    "contract"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "lint": "true",
+    "build": "tsc --noEmit && tsc -p tsconfig.build.json && tsc -p tsconfig.build.dev.json && tsc -p tsconfig.build.bin.json"
+  },
+  "dependencies": {
+    "zod": "^3.23.0"
+  },
+  "peerDependencies": {
+    "@playwright/test": "^1.62.1",
+    "esbuild": "^0.25.0",
+    "vitest": "^2.1.0"
+  },
+  "peerDependenciesMeta": {
+    "@playwright/test": {
+      "optional": true
+    },
+    "esbuild": {
+      "optional": true
+    },
+    "vitest": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "typescript": "^5.6.0",
+    "vitest": "^2.1.0",
+    "@vitest/coverage-v8": "^2.1.0",
+    "esbuild": "^0.25.0",
+    "@playwright/test": "^1.62.1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/practice-library/runtime.git",
+    "directory": "packages/worker-kit"
+  },
+  "homepage": "https://github.com/practice-library/runtime/tree/main/packages/worker-kit#readme",
+  "bugs": {
+    "url": "https://github.com/practice-library/runtime/issues"
+  }
+}

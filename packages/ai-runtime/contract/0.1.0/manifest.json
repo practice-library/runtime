@@ -1,0 +1,79 @@
+{
+  "package": "@practice-library/ai-runtime",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "packages/ai-runtime/dist/gateway.d.ts",
+      "sha256": "ce1664ac88e9e58f0ba7cec2b3c7b2fab599a55ae14014f494d4942a8ca86cce"
+    },
+    {
+      "path": "packages/ai-runtime/dist/gateway.js",
+      "sha256": "b6b0cd1de9d8f7fb0d8ef89684c5fd437328f02752690e4c51a67f0faaa453f8"
+    },
+    {
+      "path": "packages/ai-runtime/dist/index.d.ts",
+      "sha256": "5941b638810dff1e27f9f42cec3295bd56dda76ed7a3659bb246a262ae0dd174"
+    },
+    {
+      "path": "packages/ai-runtime/dist/index.js",
+      "sha256": "d5f33a11e601b63edbbd672aa8b81de0c5b9edff55ad1f023fad4135dcf76086"
+    },
+    {
+      "path": "packages/ai-runtime/package.json",
+      "sha256": "025606a9c07b895c98720925f8c12f9b8b89e8feec42fd70f647552f435bec69"
+    },
+    {
+      "path": "packages/ai-runtime/src/gateway.ts",
+      "sha256": "0732c6a01ebb717e165416f4cdc0818306b736abf5e4eb5762f4be1d37417dbb"
+    },
+    {
+      "path": "packages/ai-runtime/src/index.ts",
+      "sha256": "e22a784cb1faafc22e02fac94441f36911343e6cbfdb9512e4e4cb2f069b194a"
+    },
+    {
+      "path": "packages/ai-runtime/test/exports.test.ts",
+      "sha256": "14bd1eae9ffb39dba68fcbdd4c2c69767c36398a1ef4c598ebbfafc560614ef2"
+    },
+    {
+      "path": "packages/ai-runtime/test/gateway.test.ts",
+      "sha256": "4cd62a1a32783e5b30a00cbafda8dfc5299c2d208bfd6a3272a403757d868dd9"
+    },
+    {
+      "path": "packages/ai-runtime/test/gatewayFrom.test.ts",
+      "sha256": "5943ebc387dcd42728ff37f82d0dff8b07076855aacd9e7068a32a20f092505b"
+    },
+    {
+      "path": "packages/ai-runtime/tsconfig.build.json",
+      "sha256": "b0081d6b8052b6a5feb19160953e0b8b3dfc123312ec0068dcf5154ace537ae4"
+    },
+    {
+      "path": "packages/ai-runtime/tsconfig.json",
+      "sha256": "240111fe4be3319606f061ca4918f68768e68f62a81310c78408f85ea62e40fc"
+    },
+    {
+      "path": "packages/ai-runtime/vitest.config.ts",
+      "sha256": "ba3d58630de6cd29549ca415a804d893948eb8a41133dec64e8388349b164486"
+    }
+  ],
+  "exports": {
+    ".": {
+      "values": [
+        "DEFAULT_GATEWAY_MAX_TOKENS",
+        "GATEWAY_MODELS",
+        "GatewayError",
+        "gatewayComplete",
+        "gatewayCompleter",
+        "gatewayCompleterFrom",
+        "gatewayConfigFrom",
+        "gatewayMessagesClient",
+        "gatewayMessagesClientFrom",
+        "gatewayTranscribe",
+        "gatewayTranscribeFrom"
+      ],
+      "types": [
+        "GatewayConfig",
+        "GatewayModelRole"
+      ]
+    }
+  }
+}

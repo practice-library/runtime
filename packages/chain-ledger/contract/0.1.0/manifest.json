@@ -1,0 +1,57 @@
+{
+  "package": "@practice-library/chain-ledger",
+  "version": "0.1.0",
+  "files": [
+    {
+      "path": "packages/chain-ledger/dist/index.d.ts",
+      "sha256": "bcab2611fef1a5e3c56bdef29921ca20775fae6b258d610efafa4dd564a214b9"
+    },
+    {
+      "path": "packages/chain-ledger/dist/index.js",
+      "sha256": "fc1151d5fa7b27fd5d2b17d6b575439d6c78623b6c4cb09fe1c8ff693b953d1e"
+    },
+    {
+      "path": "packages/chain-ledger/package.json",
+      "sha256": "928fc05a1baf0d035ef1ae2c896c3d30fef34afa9561445c7ef6bb415be5536a"
+    },
+    {
+      "path": "packages/chain-ledger/src/index.ts",
+      "sha256": "f1397d64c05ef48b5a987b412f030fc2ac954e4494d6bc0c7507a3dbb472620f"
+    },
+    {
+      "path": "packages/chain-ledger/test/chain.test.ts",
+      "sha256": "0d3c6030d23345e9b919f7843bb01b8d262776976e665d82cf7e465aa8e6e1fe"
+    },
+    {
+      "path": "packages/chain-ledger/tsconfig.build.json",
+      "sha256": "b0081d6b8052b6a5feb19160953e0b8b3dfc123312ec0068dcf5154ace537ae4"
+    },
+    {
+      "path": "packages/chain-ledger/tsconfig.json",
+      "sha256": "240111fe4be3319606f061ca4918f68768e68f62a81310c78408f85ea62e40fc"
+    },
+    {
+      "path": "packages/chain-ledger/vitest.config.ts",
+      "sha256": "ba3d58630de6cd29549ca415a804d893948eb8a41133dec64e8388349b164486"
+    }
+  ],
+  "exports": {
+    ".": {
+      "values": [
+        "APPEND_RETRIES",
+        "ChainContentionError",
+        "GENESIS_HASH",
+        "appendChainEntry",
+        "chainHash",
+        "verifyChain"
+      ],
+      "types": [
+        "AppendInput",
+        "ChainDb",
+        "ChainRow",
+        "VerifyChainResult",
+        "VerifyInput"
+      ]
+    }
+  }
+}

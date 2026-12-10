@@ -8,6 +8,10 @@ The run-time libraries, published to npm under the `@practice-library` scope:
 - `@practice-library/pack-spec`: the pack spec's two JSON Schemas, the checks that read a pack's data parts against them, and the generator of the pack's bundle and provenance.
 - `@practice-library/role-gate`: whether a role may act, from a pack's roles file (`roleRefusal`).
 - `@practice-library/send-attempts`: the store binding for one outbound send attempt (`recordOutbound`).
+- `@practice-library/ai-runtime`: the AI gateway client (chat completions, a messages adapter, audio transcription) and the model-id role constants; the caller passes the gateway address and key.
+- `@practice-library/chain-ledger`: a tamper-evident append-only hash chain for SQL tables (the hash, the append sequence and the verify walk).
+- `@practice-library/rate-limit`: caller-IP extraction and hashing, and an in-memory limiter.
+- `@practice-library/worker-kit`: the primitives a Worker needs to serve HTML and JSON (router, security headers with a script nonce, cookies, JSON bodies, signed webhooks, service bindings).
 
 ## Packages
 
