@@ -82,11 +82,13 @@ jobs:
 
       # A version the registry already holds cannot be published again, and one such package would stop the loop
       # before the packages after it, so it is skipped: only the registry's own answer of that exact version skips;
-      # a name the registry does not know (E404) or any other answer goes on to publish, which fails loudly if wrong.
+      # a name the registry does not know (E404) or any other answer goes on to publish. One failed publish does not
+      # stop the packages after it; the step lists every failure and fails at the end.
       - name: Publish
         run: |
           published=0
           skipped=0
+          failed=""
           for dir in packages/*; do
             name="$(node -p "require('./${dir}/package.json').name")"
             version="$(node -p "require('./${dir}/package.json').version")"
@@ -97,7 +99,14 @@ jobs:
               continue
             fi
             echo "publishing: ${name}@${version}"
-            (cd "$dir" && npm publish --provenance --access public)
-            published=$((published + 1))
+            if (cd "$dir" && npm publish --provenance --access public); then
+              published=$((published + 1))
+            else
+              failed="${failed} ${name}@${version}"
+            fi
           done
           echo "published: ${published}, skipped: ${skipped}"
+          if [ -n "${failed}" ]; then
+            echo "failed:${failed}" >&2
+            exit 1
+          fi
