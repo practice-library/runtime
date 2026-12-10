@@ -127,7 +127,7 @@ describe("gatewayCompleter (one transport, and a failure that stays a failure)",
     await expect(complete("x")).rejects.toThrow(/not configured/);
   });
 
-  it("propagates a gateway error instead of swallowing it into a second provider", async () => {
+  it("propagates a gateway error instead of swallowing it", async () => {
     const fetchImpl = vi.fn(async () => new Response("", { status: 503 })) as unknown as typeof fetch;
     const complete = gatewayCompleter({ gateway: CONFIG, fetchImpl });
     await expect(complete("x")).rejects.toMatchObject({ name: "GatewayError", status: 503 });
@@ -232,7 +232,7 @@ describe("mutants that survived the first run", () => {
     await expect(complete("x")).rejects.toThrow(/ECONNRESET/);
   });
 
-  it("a gateway ERROR now surfaces instead of being absorbed by a second provider", async () => {
+  it("a gateway ERROR surfaces to the caller", async () => {
     const fetchImpl = vi.fn(async () => new Response("", { status: 500 })) as unknown as typeof fetch;
     const complete = gatewayCompleter({ gateway: CONFIG, fetchImpl });
     await expect(complete("x")).rejects.toMatchObject({ name: "GatewayError", status: 500 });

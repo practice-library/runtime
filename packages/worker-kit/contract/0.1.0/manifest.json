@@ -4,7 +4,7 @@
   "files": [
     {
       "path": "packages/worker-kit/bin/build-client.mjs",
-      "sha256": "95aaeb17b38aa0953fa458496cbfd02699bc69921bccb9ff7e639296d23ce6b6"
+      "sha256": "a0a4d7a91e02221b4c1681ff9d68b1012bb0e87eb5416936694e29b15c837e17"
     },
     {
       "path": "packages/worker-kit/dev/bindingsContract.ts",
@@ -20,7 +20,7 @@
     },
     {
       "path": "packages/worker-kit/dist/bin/build-client.mjs",
-      "sha256": "b7f543089e8caf56c7c89a5f9a9bc750bea12427007c402bf6266b9d06e8d137"
+      "sha256": "b3061f2c4ffb1c5b6e40efe79f915c4d9d309daa84bf159db84fb8e25660b895"
     },
     {
       "path": "packages/worker-kit/dist/bindings.d.ts",

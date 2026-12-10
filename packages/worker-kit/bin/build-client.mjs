@@ -2,8 +2,8 @@
 // otherwise carry as its own build script. Where services legitimately differ,
 // the difference is one of the options below.
 //
-// WHY A BROWSER BUNDLE AT ALL. The free plan caps a Worker at 3 MB gzipped and
-// an OpenNext build can come close to that. Move React to an asset and the
+// WHY A BROWSER BUNDLE AT ALL. A Worker has a compressed size limit and an
+// OpenNext build can come close to it. Move React to an asset and the
 // Worker holds routing plus the API handlers, while the component code that
 // was the bulk of the bundle is served like a picture from `public/_client/`.
 //

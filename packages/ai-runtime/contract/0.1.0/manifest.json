@@ -36,7 +36,7 @@
     },
     {
       "path": "packages/ai-runtime/test/gateway.test.ts",
-      "sha256": "6628e3806ff03d59b3b4afe0081d3f29e4080e127eac5d3ad042be15ab025532"
+      "sha256": "4cd62a1a32783e5b30a00cbafda8dfc5299c2d208bfd6a3272a403757d868dd9"
     },
     {
       "path": "packages/ai-runtime/test/gatewayFrom.test.ts",
