@@ -4,6 +4,8 @@ Each section is a tag; the date is the tag commit's date.
 
 ## Unreleased
 
+- The publish workflow skips a package whose name and version the registry already holds, so one run publishes only what is new.
+
 - Make the seven packages publish-ready: public access in each package file, a root version of 0.2.0, and the publish workflow loops over packages/* only.
 
 - Rename the workspace root to `@practice-library/runtime` and move all seven packages to the `@practice-library` scope.
@@ -19,6 +21,8 @@ Each section is a tag; the date is the tag commit's date.
 - @practice-library/role-gate 0.2.0: exports built JavaScript and type files from `dist`, not the source.
 - @practice-library/send-attempts 0.2.0: exports built JavaScript and type files from `dist`, not the source.
 - @practice-library/telemetry 0.2.0: exports built JavaScript and type files from `dist`, not the source.
+
+- Two placeholders hold their names on npm and export nothing: `@practice-library/runtime` 0.2.4 and `@practice-library/engine` 0.0.1. A later version carries real code.
 
 ## v0.2.2 (2026-12-08)
 

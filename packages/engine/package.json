@@ -1,0 +1,16 @@
+{
+  "name": "@practice-library/engine",
+  "version": "0.0.1",
+  "publishConfig": { "access": "public" },
+  "type": "module",
+  "description": "Placeholder that holds the name. It exports nothing; a later version carries the package.",
+  "exports": { ".": "./index.js" },
+  "files": ["index.js"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/practice-library/runtime.git",
+    "directory": "packages/engine"
+  },
+  "homepage": "https://github.com/practice-library/runtime/tree/main/packages/engine#readme",
+  "bugs": { "url": "https://github.com/practice-library/runtime/issues" }
+}
