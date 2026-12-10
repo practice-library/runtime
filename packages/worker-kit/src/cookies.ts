@@ -25,7 +25,7 @@ export interface CookieOptions {
    * several.
    *
    * Omitted, a cookie is **host-only**: set on `example.com`, it is not
-   * sent to `app.example.com`. That is the right default and it stays
+   * sent to `sub.example.com`. That is the right default and it stays
    * the default — widening a session's reach is a decision, never a
    * convenience, so it has to be asked for by name.
    *

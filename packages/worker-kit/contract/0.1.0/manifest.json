@@ -32,7 +32,7 @@
     },
     {
       "path": "packages/worker-kit/dist/cookies.d.ts",
-      "sha256": "9f60ca5cb7ca3391a973007b8f0426a2986521850e24c38fddf7fe4ebacd92db"
+      "sha256": "b38bb90d71bc079071c587edaafce89272dcaaf64051dffa5c2d99469aabaa85"
     },
     {
       "path": "packages/worker-kit/dist/cookies.js",
@@ -128,7 +128,7 @@
     },
     {
       "path": "packages/worker-kit/src/cookies.ts",
-      "sha256": "26a68390d742380ffed545b370e169c98f215ed74468434cd9f17761f3a3383c"
+      "sha256": "30cadd02026a0bffb1aea4feb48c99ed64b49a441926c1e5f99348ebd90a2196"
     },
     {
       "path": "packages/worker-kit/src/html.ts",
@@ -168,7 +168,7 @@
     },
     {
       "path": "packages/worker-kit/test/cookies.test.ts",
-      "sha256": "9c604255ac5d866b937999244d14aad40c13b2611e8ff50b86722a48ca81ddb7"
+      "sha256": "997f5acdacc7682f33da57147969948a9d7b777b09998413ea5643977d5c8046"
     },
     {
       "path": "packages/worker-kit/test/html.test.ts",
