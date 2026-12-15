@@ -32,7 +32,7 @@
     },
     {
       "path": "packages/lane-registry/package.json",
-      "sha256": "27cfaf166b892ed69bcdae068ba2ed545c29b55bfa0a03a380f519e92022cd7f"
+      "sha256": "39c17eb05112957c45b181f25e4b4bedb1490f5cf187e2ffb4653c20816ed2f0"
     },
     {
       "path": "packages/lane-registry/src/bin.ts",
