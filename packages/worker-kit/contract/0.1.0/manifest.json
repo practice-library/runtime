@@ -120,7 +120,7 @@
     },
     {
       "path": "packages/worker-kit/package.json",
-      "sha256": "ccc5a6306aa9bfe1e8c07a0a8e9cf5582ca27c8238090c8dcbc1d0fb7e8c08d2"
+      "sha256": "cfcaea1cce54705852cdbc999b8892bc0fb6584a7d207c719cf46e7c8dff870e"
     },
     {
       "path": "packages/worker-kit/src/bindings.ts",
