@@ -28,7 +28,7 @@
     },
     {
       "path": "packages/rate-limit/package.json",
-      "sha256": "fc5926f6a519101b96f8c9bdf7f7bcb63f97bdc227020c0da10027b0bc32ea47"
+      "sha256": "88115832aa5c1c169cdc329a756a943b768234e58eeb1fa4cc4bdb679a6a5fe0"
     },
     {
       "path": "packages/rate-limit/src/callerIp.ts",
