@@ -47,7 +47,7 @@
     "vitest": "^2.1.0",
     "@vitest/coverage-v8": "^2.1.0",
     "esbuild": "^0.28.2",
-    "@playwright/test": "^1.66.0"
+    "@playwright/test": "^1.66.1"
   },
   "repository": {
     "type": "git",
