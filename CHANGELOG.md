@@ -4,6 +4,7 @@ Each section is a tag; the date is the tag commit's date.
 
 ## Unreleased
 
+- @practice-library/worker-kit 0.2.6: `SignedWebhook.receive` counts the body in bytes, stops reading at `maxBytes` and cancels the stream, and refuses a whole-number `content-length` over `maxBytes` unread.
 - The four packages published first at 0.2.4 move to 0.2.5, so each is published once from the publish workflow, which is now the trusted publisher: `@practice-library/ai-runtime`, `@practice-library/chain-ledger`, `@practice-library/rate-limit` and `@practice-library/worker-kit`. Nothing else changes.
 
 - Four packages join the repository at 0.2.4 and are published for the first time: `@practice-library/ai-runtime`, `@practice-library/chain-ledger`, `@practice-library/rate-limit` and `@practice-library/worker-kit`. Their code is unchanged apart from comments, two message texts and one header name: the gateway's missing-configuration error now reads "gateway base URL / API key not set", and `SCRIPT_NONCE_HEADER` is `x-script-nonce`. The seven packages already published stay at 0.2.3.

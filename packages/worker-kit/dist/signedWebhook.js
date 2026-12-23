@@ -41,9 +41,17 @@ export class SignedWebhook {
     }
     /** Read, cap, secret, verify, parse — the whole preamble, in the only safe order. */
     async receive(req) {
-        const rawBody = await req.text();
-        if (rawBody.length > this.maxBytes)
+        // The cap counts BYTES and stops the read: a declared length that is a
+        // whole number over the cap is refused unread; any other value is ignored
+        // and the stream bound decides.
+        const declared = req.headers.get("content-length");
+        if (declared !== null && /^[0-9]+$/.test(declared) && Number(declared) > this.maxBytes)
             return this.refuse("too-large");
+        const bytes = await readBounded(req.body, this.maxBytes);
+        if (bytes === null)
+            return this.refuse("too-large");
+        // Decoded as `Request.text()` decodes: UTF-8, a BOM dropped, a bad byte replaced.
+        const rawBody = new TextDecoder().decode(bytes);
         const secret = this.opts.secret();
         if (typeof secret !== "string" || secret.length === 0)
             return this.refuse("unconfigured");
@@ -62,6 +70,39 @@ export class SignedWebhook {
             response: json({ error: this.messages[refusal] }, { status: WEBHOOK_REFUSAL_STATUS[refusal] }),
         };
     }
+}
+/**
+ * At most `max` bytes of `body`, or `null` once the total passes `max`: the
+ * chunk that crosses the cap is dropped and the reader cancelled, so no later
+ * chunk is pulled. No body is the empty body. A stream error rejects, as
+ * `Request.text()` does; an error from the cancel itself is not the caller's.
+ * The cancel is not awaited: on a cloned request it can stay pending until the
+ * copy is cancelled or read to its end.
+ */
+async function readBounded(body, max) {
+    if (body === null)
+        return new Uint8Array(0);
+    const reader = body.getReader();
+    const chunks = [];
+    let total = 0;
+    for (;;) {
+        const { done, value } = await reader.read();
+        if (done)
+            break;
+        total += value.byteLength;
+        if (total > max) {
+            void reader.cancel().catch(() => { });
+            return null;
+        }
+        chunks.push(value);
+    }
+    const bytes = new Uint8Array(total);
+    let at = 0;
+    for (const chunk of chunks) {
+        bytes.set(chunk, at);
+        at += chunk.byteLength;
+    }
+    return bytes;
 }
 /**
  * The parse every webhook route needs and is easy to ship without: a

@@ -110,3 +110,127 @@ describe("parseJsonObject", () => {
     expect(parseJsonObject('{"k":1}')).toEqual({ k: 1 });
   });
 });
+
+// The cap counts bytes and stops the read. The fake request hands
+// `receive` the only two members it reads, so a test can set any
+// `content-length` and count the chunks pulled.
+describe("SignedWebhook — the cap counts bytes and stops the read", () => {
+  const enc = new TextEncoder();
+  const fake = (chunks: Uint8Array[], headers: Record<string, string> = {}) => {
+    const seen = { pulls: 0, cancelled: false };
+    let i = 0;
+    const body = new ReadableStream<Uint8Array>(
+      {
+        pull(c) {
+          seen.pulls++;
+          if (i < chunks.length) c.enqueue(chunks[i++]);
+          else c.close();
+        },
+        cancel() {
+          seen.cancelled = true;
+        },
+      },
+      { highWaterMark: 0 },
+    );
+    return { seen, req: { headers: new Headers(headers), body } as unknown as Request };
+  };
+  const capture = (over: Partial<ConstructorParameters<typeof SignedWebhook<Record<string, unknown>>>[0]> = {}) => {
+    const got: { raw: string | null; secretAsked: boolean } = { raw: null, secretAsked: false };
+    const h = hook({
+      secret: () => ((got.secretAsked = true), SECRET),
+      verify: (raw) => ((got.raw = raw), true),
+      parse: () => ({}),
+      ...over,
+    });
+    return { got, h };
+  };
+
+  it("(a) refuses a body under the cap in characters and over it in bytes, before the secret is asked", async () => {
+    const body = "é".repeat(DEFAULT_WEBHOOK_MAX_BYTES / 2 + 1);
+    expect(body.length).toBeLessThan(DEFAULT_WEBHOOK_MAX_BYTES);
+    const { got, h } = capture();
+    const r = await h.receive(post(body));
+    expect(r.ok).toBe(false);
+    if (!r.ok) {
+      expect(r.refusal).toBe("too-large");
+      expect(r.response.status).toBe(413);
+    }
+    expect(got.secretAsked).toBe(false);
+  });
+
+  it("(b) accepts a multi-byte body of exactly the cap in bytes and hands the verifier the same text", async () => {
+    const body = JSON.stringify({ pad: "é".repeat((DEFAULT_WEBHOOK_MAX_BYTES - 10) / 2) });
+    expect(enc.encode(body).byteLength).toBe(DEFAULT_WEBHOOK_MAX_BYTES);
+    const { got, h } = capture();
+    const r = await h.receive(post(body));
+    expect(r.ok).toBe(true);
+    expect(got.raw).toBe(body);
+  });
+
+  it("(c) cancels a stream that goes past the cap and pulls fewer chunks than it holds", async () => {
+    const chunks = Array.from({ length: 100 }, () => new Uint8Array(20_000).fill(0x78));
+    const { seen, req } = fake(chunks);
+    const r = await hook().receive(req);
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.refusal).toBe("too-large");
+    expect(seen.cancelled).toBe(true);
+    expect(seen.pulls).toBeLessThan(10);
+  });
+
+  it("(d) refuses a content-length that is a whole number over the cap and pulls no chunk", async () => {
+    const { seen, req } = fake([enc.encode("{}")], { "content-length": String(DEFAULT_WEBHOOK_MAX_BYTES + 1) });
+    const r = await hook().receive(req);
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.refusal).toBe("too-large");
+    expect(seen.pulls).toBe(0);
+  });
+
+  it("(e) a declared length never lifts the cap; a whole number in bounds and a non-number are read", async () => {
+    const over = enc.encode("x".repeat(DEFAULT_WEBHOOK_MAX_BYTES + 1));
+    for (const declared of ["10", "0", "abc", "-5", "+70000", "70000.0", "0x10000", "1e9", " 70000", "\u00a0", ""]) {
+      const r = await hook().receive(fake([over], { "content-length": declared }).req);
+      expect(r.ok ? "accepted" : r.refusal, declared).toBe("too-large");
+    }
+    const exact = enc.encode("é".repeat(DEFAULT_WEBHOOK_MAX_BYTES / 2));
+    expect((await capture().h.receive(fake([exact], { "content-length": String(DEFAULT_WEBHOOK_MAX_BYTES) }).req)).ok).toBe(true);
+    expect((await capture().h.receive(fake([enc.encode("{}")], { "content-length": "abc" }).req)).ok).toBe(true);
+  });
+
+  it("(f) hands the verifier the text Request.text() gives for the same bytes", async () => {
+    const bodies = [
+      new Uint8Array([0xef, 0xbb, 0xbf, ...enc.encode("{}")]),
+      new Uint8Array([0x7b, 0xff, 0x7d]),
+      enc.encode('{"k":"é€😀"}'),
+    ];
+    for (const bytes of bodies) {
+      const want = await new Request("https://x.test/hook", { method: "POST", body: bytes }).text();
+      const { got, h } = capture();
+      await h.receive(fake([bytes.slice(0, 2), bytes.slice(2)]).req);
+      expect(got.raw).toBe(want);
+    }
+    expect(bodies).toHaveLength(3);
+  });
+
+  it("(g) a caller's maxBytes counts bytes", async () => {
+    const five = await capture({ maxBytes: 10 }).h.receive(post("é".repeat(5)));
+    const six = await capture({ maxBytes: 10 }).h.receive(post("é".repeat(6)));
+    expect(five.ok).toBe(true);
+    expect(six.ok).toBe(false);
+    if (!six.ok) expect(six.refusal).toBe("too-large");
+  });
+
+  it("(h) no body reaches the verifier as the empty string, and a stream error rejects with that error", async () => {
+    const { got, h } = capture();
+    await h.receive({ headers: new Headers(), body: null } as unknown as Request);
+    expect(got.raw).toBe("");
+    const broken = new ReadableStream<Uint8Array>({ pull: (c) => c.error(new Error("socket reset")) });
+    await expect(hook().receive({ headers: new Headers(), body: broken } as unknown as Request)).rejects.toThrow("socket reset");
+  });
+
+  it("refuses an over-cap body when the request was cloned and the copy is not read", async () => {
+    const req = post("x".repeat(DEFAULT_WEBHOOK_MAX_BYTES + 1));
+    req.clone();
+    const r = await hook().receive(req);
+    expect(r.ok ? "accepted" : r.refusal).toBe("too-large");
+  });
+});

@@ -116,11 +116,11 @@
     },
     {
       "path": "packages/worker-kit/dist/signedWebhook.js",
-      "sha256": "6852b81cb8bf93b1086e538c09ade433b639d7653ca328b5965a6d6144ccd62e"
+      "sha256": "60c92f050bf62423ba0edaa4fd2fdf11fe00121999d34e499bd698b51df83aa6"
     },
     {
       "path": "packages/worker-kit/package.json",
-      "sha256": "2925a90499468c2fe41f064da247d1ac6efb11f9dee07783c78bb506219dc2f4"
+      "sha256": "bcf7a25659dd5a31e357a26ce3311c5f1af8eb887f6f45142e551e28162c79df"
     },
     {
       "path": "packages/worker-kit/src/bindings.ts",
@@ -160,7 +160,7 @@
     },
     {
       "path": "packages/worker-kit/src/signedWebhook.ts",
-      "sha256": "a05aa2d3cd4f21c473c9bda27cb56db6bb8701d6b4fe1efb7d1a3d8e171b1d06"
+      "sha256": "438ed1825ee3b18fb60c5457ec3b2123dc7e82cdfe496ad0416b292758ce28a4"
     },
     {
       "path": "packages/worker-kit/test/bindings.test.ts",
@@ -200,7 +200,7 @@
     },
     {
       "path": "packages/worker-kit/test/signedWebhook.test.ts",
-      "sha256": "31d27102000391cbb4f8aef82e44f70c798a99922da13db38dd889b9e7fb3cae"
+      "sha256": "7c0ef61a6884f642b18565b85225d87302eae28982b126454e9aeab0c2b551a6"
     },
     {
       "path": "packages/worker-kit/tsconfig.build.bin.json",
